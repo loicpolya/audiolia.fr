@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Les accessoires des aides auditives | Audiolia</title>
-<meta name="description" content="Micro déporté, boîtier TV, téléphone, boucle magnétique, réveil vibrant, entretien : à quoi servent les accessoires des aides auditives, et ce qui est remboursé.">
+<meta name="description" content="Micro déporté, boîtier TV, téléphone, boucle magnétique, réveil vibrant, entretien : à quoi servent les accessoires des aides auditives.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#34101C">
 <link rel="canonical" href="https://audiolia.fr/accessoires.html">
@@ -35,7 +35,6 @@ a:hover{text-decoration-thickness:2px}
 .marque svg{width:2.1rem;height:2.1rem}
 .tete ul{display:flex;flex-wrap:wrap;gap:.25rem 1.9rem;list-style:none;padding:0;font-size:1.0625rem}
 .tete li a{display:inline-block;padding:.5rem 0;text-decoration:none}.tete li a:hover{text-decoration:underline}
-.tete [aria-current]{color:var(--champagne);text-decoration:underline}
 .tete ul{align-items:center}
 .ouverture{padding:clamp(1.5rem,4vh,3.5rem) var(--marge) clamp(3rem,7vh,5.5rem)}
 .voix{font-size:clamp(2.9rem,9.1vw,9.5rem);font-weight:250;line-height:1.02;letter-spacing:-.02em;margin-left:-.03em}
@@ -135,6 +134,10 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 [data-type=resto] .resto,[data-type=tv] .tv,[data-type=tel] .tel,[data-type=lieu] .lieu,[data-type=regler] .regler,[data-type=nuit] .nuit{display:inline}[data-type=regler] .air,[data-type=nuit] .air,[data-type=nuit] .direct,[data-type=nuit] .aide,[data-type=regler] .droit{display:none}.types .or{fill:var(--champagne)}.types .t{font:400 30px Ysabeau,sans-serif;fill:var(--champagne)}.types .scene svg text{font-size:16px}.types .scene svg .t{font-size:28px}.vue.deux{grid-template-columns:minmax(17rem,4fr) minmax(0,8fr);align-items:center}.vue .scene svg{height:auto;max-height:26rem;min-height:0}.urgence{margin-top:2.5rem;padding:1.4rem 1.6rem;background:var(--nacre);border-left:3px solid var(--laque);max-width:52rem}@media(max-width:900px){.vue.deux{grid-template-columns:minmax(0,1fr)}.types .scene svg text{font-size:25px}.types .scene svg .t{font-size:30px}}
 @media(min-width:901px) and (max-width:1500px){.tete{gap:.75rem 1.5rem}.tete ul{gap:.25rem 1.15rem;font-size:1rem}.marque{font-size:1.7rem}}
 sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
+.trio th,.trio td{width:26.500%}.trio tr>:first-child{width:20.500%}.trio thead th{vertical-align:top}.trio thead svg{display:block;width:100%;max-width:16rem;height:auto;margin:.8rem 0 .5rem}.marches{margin-top:3.5rem}
+@media(max-width:640px){.trio thead{display:block}.trio thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;border:0;padding:0 0 1.5rem}.trio thead td{display:none}.trio thead th{width:auto;font-size:1.25rem;display:flex;flex-direction:column;justify-content:space-between}.trio thead th svg{margin:.5rem 0}.trio thead span{line-height:1.3}}
+.tete .coupe{width:1px;height:1.3rem;background:var(--champagne);opacity:.6}.tete .outil{color:var(--champagne)}.tete li a[aria-current]{text-decoration:underline}
+@media(max-width:900px){.tete .coupe{width:100%;height:1px;margin:.35rem 0;opacity:.35}}
 </style>
 </head>
 <body>
@@ -144,7 +147,7 @@ sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
   <header class="tete">
     <a class="marque" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
     <nav aria-label="Navigation principale"><ul>
-      <li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a href="aides-auditives.html">Aides auditives</a></li><li><a aria-current="page" href="accessoires.html">Accessoires</a></li><li><a href="index.html#contact">Contact</a></li>
+      <li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a href="index.html#contact">Contact</a></li><li class="coupe" aria-hidden="true"></li><li><a class="outil" href="aides-auditives.html">Aides auditives</a></li><li><a class="outil" aria-current="page" href="accessoires.html">Accessoires</a></li>
     </ul></nav>
   </header>
   <main id="contenu">
@@ -180,18 +183,8 @@ sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
     <div><dt>La boîte de séchage</dt><dd>Elle retire l’humidité pendant la nuit. Utile en été, au sport ou si vous transpirez beaucoup.</dd></div>
   </dl>
   <p class="urgence"><strong>Une pile avalée est une urgence, même en cas de doute.</strong> Appelez tout de suite le 15, le 112 ou un centre antipoison, ou le 114 si vous entendez mal. Ne donnez ni à boire ni à manger, et ne faites pas vomir. Gardez les piles, même usagées, hors de portée des enfants.</p>
-</section>
-<section class="clair droits" id="remboursement">
-  <div class="tete-s"><h2>Ce qui est remboursé, et ce qui ne l’est pas</h2><p>Attendez d’avoir choisi vos aides auditives avant d’acheter un accessoire : la plupart ne fonctionnent qu’avec certaines marques. Demandez aussi à l’essayer.</p></div>
-  <table><tbody>
-    <tr><th scope="row">Piles</th><td>Remboursées en partie</td><td>Sans ordonnance, de 3 à 10 plaquettes par an et par oreille selon la taille de la pile.</td></tr>
-    <tr><th scope="row">Écouteur, embout</th><td>Remboursés en partie</td><td>Sur ordonnance, à partir d’un tarif de base souvent bien inférieur au prix réel.</td></tr>
-    <tr><th scope="row">Micro déporté, boîtier TV</th><td>En général à votre charge</td><td>Certaines mutuelles participent. Demandez un devis avant d’acheter.</td></tr>
-    <tr><th scope="row">Alertes lumineuses, réveil vibrant</th><td>En général à votre charge</td><td>Une aide est parfois possible par la maison départementale des personnes handicapées (MDPH), sous conditions.</td></tr>
-    <tr><th scope="row">Équipement pour le travail</th><td>Aide possible</td><td>Par l’Agefiph ou le FIPHFP, si vous êtes reconnu travailleur handicapé.</td></tr>
-  </tbody></table>
-  <p class="source">La part remboursée par la Sécurité sociale, de 60 % du tarif de base, doit baisser au 1<sup>er</sup> janvier 2027. Le nouveau taux n’était pas encore publié mi-décembre 2026.</p>
-  <p class="source">Informations vérifiées en décembre 2026. Sources : <a href="https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires-optique-audition/protheses-auditives">Assurance maladie, aides auditives</a>, <a href="https://surdites-info-service.fr/piles-accessoires-ce-que-rembourse-l-assurance-maladie">Surdités Info Service, piles et accessoires</a>, <a href="https://leguideauditif.fr/guides/appareils-auditifs/accessoires/">Le Guide Auditif, accessoires</a> et <a href="https://www.economie.gouv.fr/dgccrf/piles-bouton-prevenir-lingestion-et-adopter-bons-reflexes-en-cas-daccident">DGCCRF, piles bouton</a>.</p>
+  <p class="proprio">Avant d’acheter un accessoire, choisissez d’abord vos aides auditives : la plupart ne fonctionnent qu’avec certaines marques. Demandez aussi à l’essayer.</p>
+  <p class="source">Informations vérifiées en décembre 2026. Sources : <a href="https://leguideauditif.fr/guides/appareils-auditifs/accessoires/">Le Guide Auditif, accessoires</a> et <a href="https://www.economie.gouv.fr/dgccrf/piles-bouton-prevenir-lingestion-et-adopter-bons-reflexes-en-cas-daccident">DGCCRF, piles bouton</a>.</p>
 </section>
 <section class="laque bande contact"><h2>Une question sur un accessoire ?</h2><p>Dites-nous dans quelle situation vous peinez le plus. C’est elle qui guide le choix, pas le catalogue.</p><a class="lien" href="index.html#contact">Contactez-nous</a></section>
 </main>
