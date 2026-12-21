@@ -137,9 +137,15 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 @media(max-width:1199px){.reglage .tete-r{display:block}}
 @media(max-width:640px){.reglage .coche{gap:.75rem;font-size:min(1.0625rem,4.2vw)}.reglage output{font-size:min(1.8rem,7vw);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.coche input,.coche input::after{transition:none!important}}
+/* contact aéré, puis alerte de santé dans un bandeau doré */
+#contact p{font-size:1.25rem;line-height:1.6;max-width:none}#contact .lien{font-weight:600;font-size:1.1875rem;padding:1.05rem 2.25rem;margin:2.25rem 0 0}
+section.alerte{background:var(--champagne);color:var(--encre);padding:2.25rem var(--marge)}
+.alerte p{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 2.5rem;font:300 clamp(1.8rem,2.6vw,2.6rem)/1.2 Ysabeau,Optima,sans-serif}
+.alerte strong{font:700 1.3125rem/1.4 Atkinson,system-ui,sans-serif}
 /* téléphone uniquement */
 .menu{display:none}
 @media(max-width:640px){
+#contact p{font-size:1.125rem}#contact .lien{padding:1.05rem 1rem;margin-top:1.75rem}section.alerte{padding-top:2rem;padding-bottom:2rem}
 .avis{font-size:.9375rem;line-height:1.4;padding-top:.55rem;padding-bottom:.55rem}
 .tete{padding-top:.75rem;padding-bottom:.75rem;gap:0 1rem}.marque{font-size:1.75rem}
 .menu{display:flex;align-items:center;gap:.7rem;min-height:3rem;padding:0;font:inherit;font-size:1.0625rem;color:var(--champagne);background:none;border:0;cursor:pointer}
@@ -299,10 +305,10 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
 
 <section class="laque bande contact" id="contact">
   <h2>Parlons du centre que vous aimeriez trouver</h2>
-  <p>Vous êtes concerné par une perte auditive, médecin, orthophoniste ou audioprothésiste ? Votre avis peut encore changer le projet.</p>
+  <p>Vous êtes concerné par une perte auditive, médecin, orthophoniste ou audioprothésiste ?<br>Votre avis peut encore changer le projet.</p>
   <a class="lien" href="mailto:contact.audiolia@gmail.com?subject=Audiolia">Contactez-nous</a>
-  <p class="note">Si votre audition baisse brutalement, consultez un médecin en urgence.</p>
 </section>
+<section class="alerte clair" aria-label="Urgence"><p>Votre audition baisse brutalement ? <strong>Consultez un médecin en urgence.</strong></p></section>
 </main>
 <footer class="laque">
   <details><summary>Sources de cette page</summary>
