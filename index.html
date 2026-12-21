@@ -218,8 +218,8 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
         <p class="voix"><span class="sr">« Tu viens chercher les fraises avec moi ? »</span><span id="phrase" aria-hidden="true"></span></p>
         <h1>Quand l’audition baisse avec l’âge, les consonnes s’effacent souvent les premières. On entend encore, mais on ne comprend plus.</h1>
         <div class="reglage">
-          <div class="tete-r"><label for="perte">Faites varier la perte auditive</label><output id="etat" for="perte"></output></div>
-          <div class="axe"><span aria-hidden="true">Audition normale</span><input type="range" id="perte" min="0" max="100" value="55"><span aria-hidden="true">Perte sévère</span></div>
+          <div class="tete-r"><output id="etat" for="perte"></output></div>
+          <div class="axe"><span aria-hidden="true">Audition normale</span><input type="range" id="perte" min="0" max="100" value="55" aria-label="Perte auditive, de l’audition normale à la perte sévère"><span aria-hidden="true">Perte sévère</span></div>
           <label class="coche"><input type="checkbox" role="switch" id="aide">Avec une aide auditive bien réglée</label>
           <p class="effet" id="effet"></p>
         </div>
