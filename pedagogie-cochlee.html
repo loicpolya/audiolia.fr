@@ -174,6 +174,8 @@ sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
 @media(min-width:641px){.fib{max-width:none}.fib li{grid-template-columns:14rem 13rem minmax(0,1fr) 8rem}}
 @media(max-width:640px){.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1rem;margin-bottom:1.4rem;padding-bottom:.6rem;font-size:1rem;line-height:1.25}.chap a{display:flex;align-items:center;padding:.35rem 0;min-height:2.75rem}.chap a[aria-current]{box-shadow:none;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}.fib li{grid-template-columns:minmax(0,1fr) auto!important}.fib .ex{grid-row:3;grid-column:1/-1}.dessin text{font-size:24px}.fib .niv{font-size:1.4rem}}
 @media(max-width:900px){.lire{grid-template-columns:minmax(0,1fr)}.types .audio text{font-size:20px}}
+.touches+.note{max-width:none}
+.pedago-sons{font-size:.875rem;line-height:1.5;margin-top:1.6rem;color:#DCCDD1;opacity:.8;text-align:center}
 /* téléphone uniquement */
 .menu{display:none}
 @media(max-width:640px){
@@ -247,6 +249,18 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
 <article id="p-synapse" role="tabpanel" aria-labelledby="o-synapse"><h2>Les synapses</h2><p class="ou">C’est le point de contact entre la cellule interne et le nerf. Tout le message passe par là.</p><div class="trois "><div><h3>Ce que c’est</h3><p>Chaque cellule interne en a une dizaine, parfois une vingtaine. Chacune est reliée à une seule fibre du nerf.</p></div><div><h3>Le détail</h3><p>La cellule y libère un messager chimique, le glutamate, qui déclenche le signal du nerf. Une protéine, l’otoferline, commande cette libération.</p></div><div><h3>Pourquoi ça compte</h3><p>Trop de bruit libère trop de glutamate, et la jonction peut éclater. <a href="pedagogie-surdites.html#cachee">La surdité cachée</a></p></div></div></article>
 <article id="p-fibres" role="tabpanel" aria-labelledby="o-fibres"><h2>Les fibres du nerf</h2><p class="ou">Environ 35 000 neurones portent le message jusqu’au cerveau.</p><div class="trois "><div><h3>Ce que c’est</h3><p>La plupart sont gainées de myéline, comme un câble électrique : le message file sans se perdre.</p></div><div><h3>Le détail</h3><p>Chaque fibre a sa note préférée et sa plage de force. Certaines réagissent au murmure, d’autres seulement aux sons forts.</p></div><div><h3>Pourquoi ça compte</h3><p>Quand une fibre disparaît, elle n’est pas remplacée. Le cerveau reçoit alors un message plus pauvre.</p></div></div></article></div></div>
 </div>
+<section class="laque bande" id="spirale-sons">
+  <div class="cochlee">
+    <svg id="spirale" viewBox="0 0 600 600" role="img" aria-label="Dessin de la cochlée, enroulée sur deux tours et demi. Les aigus sont perçus à l’entrée, les graves au centre."></svg>
+    <div>
+      <h2>Chaque son a sa place dans l’oreille</h2>
+      <p>La cochlée est une spirale de la taille d’un petit pois. Les aigus sont captés à l’entrée, les graves tout au centre. Un bon réglage se fait donc fréquence par fréquence.</p>
+      <div class="touches" id="touches" role="group" aria-label="Écouter une fréquence"></div>
+      <p class="note">Baissez le volume de votre appareil, puis touchez une ligne pour entendre le son.</p><p class="pedago pedago-sons">Ce n’est pas un test d’audition.</p>
+    </div>
+  </div>
+</section>
+
 <section class="clair" id="chaine">
   <div class="tete-s"><h2>Comment une vibration devient un message</h2><p>Tout se joue en quelques millièmes de seconde.</p></div>
   <ol class="etapes"><li><h3>La vague</h3><span>L’étrier pousse le liquide</span><p>La pression du son met en mouvement le liquide de la cochlée, et la membrane basilaire ondule.</p></li><li><h3>Le tri</h3><span>La vague s’arrête à la bonne place</span><p>Chaque note fait bouger surtout un endroit de la membrane.</p></li><li><h3>Le renfort</h3><span>Les cellules externes dansent</span><p>Elles amplifient le mouvement à cet endroit, et seulement là.</p></li><li><h3>Le déclic</h3><span>Les cils des cellules internes penchent</span><p>De minuscules portes s’ouvrent, le potassium entre et la cellule s’active.</p></li><li><h3>Le relais</h3><span>Le glutamate est libéré</span><p>Le calcium entre à son tour et la cellule lâche son messager dans la synapse.</p></li><li><h3>Le départ</h3><span>Le nerf s’allume</span><p>La fibre envoie une impulsion électrique vers le cerveau.</p></li></ol>
@@ -274,6 +288,25 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
 (()=>{const z=document.getElementById("types"),b=[...z.querySelectorAll("[role=tab]")],e=[...z.querySelectorAll("[data-e]")];document.documentElement.classList.add("js");
 const va=(n,f)=>{b.forEach((o,i)=>{const s=i===n;o.setAttribute("aria-selected",s);o.tabIndex=s?0:-1;if(s&&f)o.focus();document.getElementById("p-"+o.dataset.k).classList.toggle("vu",s)});e.forEach(g=>{const k=g.dataset.e-1;g.classList.toggle("fait",k<n);g.classList.toggle("ici",k===n)})};
 b.forEach((o,i)=>{o.onclick=()=>va(i);o.onkeydown=v=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[v.key];if(d){v.preventDefault();va((i+d+b.length)%b.length,1)}}});va(0)})();
+</script>
+<script>
+(()=>{
+const $=s=>document.getElementById(s),NS="http://www.w3.org/2000/svg";
+const el=(p,n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.append(e);return e};
+/* cochlée : position des fréquences selon Greenwood (1990) */
+const sp=$("spirale"),TR=2.6*2*Math.PI,N=900,C=[],b=.105,cx=292,cy=318;let len=0;
+for(let i=0;i<=N;i++){const a=i/N*TR,r=262*Math.exp(-b*a)-12*i/N,p=[cx+r*Math.cos(a+.25),cy-r*Math.sin(a+.25),r];if(i)len+=Math.hypot(p[0]-C[i-1][0],p[1]-C[i-1][1]);p[3]=len;C.push(p)}
+const bord=s=>C.map((p,i)=>{const e=s*(19-11*i/N),q=(p[2]+e)/p[2];return(i?"L":"M")+(cx+(p[0]-cx)*q).toFixed(1)+" "+(cy+(p[1]-cy)*q).toFixed(1)}).join("");
+for(const s of [-1,-.33,.33,1])el(sp,"path",{d:bord(s),fill:"none",stroke:"#DCC7A3","stroke-width":Math.abs(s)==1?1.8:.7,opacity:Math.abs(s)==1?1:.55});
+for(let k=0;k<=110;k++){const i=Math.round(k/110*N),p=C[i],e=19-11*i/N;el(sp,"line",{x1:cx+(p[0]-cx)*(1-e/p[2]),y1:cy+(p[1]-cy)*(1-e/p[2]),x2:cx+(p[0]-cx)*(1+e/p[2]),y2:cy+(p[1]-cy)*(1+e/p[2]),stroke:"#DCC7A3","stroke-width":.6,opacity:.45})}
+const place=f=>{const x=Math.log10(f/165.4+.88)/2.1,l=(1-x)*len;return C.find(p=>p[3]>=l)||C[N]};
+const halo=el(sp,"circle",{r:26,fill:"#DCC7A3",opacity:0}),point=el(sp,"circle",{r:9,fill:"#F8FAFA",opacity:0});
+const SONS=[[8000,"le « s », le « f »"],[4000,"le « t », le « ch »"],[2000,"le « k », le « g »"],[1000,"la voyelle « a »"],[500,"le corps des voyelles"],[250,"la hauteur de la voix"],[125,"une voix d’homme très grave"]];
+/* niveau par fréquence : l’oreille et les haut-parleurs rendent moins bien les graves et les très aigus */
+const FORT={8000:.014,4000:.021,2000:.042,1000:.05,500:.075,250:.375,125:.65};let ctx,avant;const montre=(b,f)=>{for(const o of $("touches").children)o.setAttribute("aria-pressed",o===b);const p=place(f);for(const o of [halo,point]){o.setAttribute("cx",p[0]);o.setAttribute("cy",p[1])}halo.setAttribute("opacity",.35);point.setAttribute("opacity",1)};
+SONS.forEach(([f,t],n)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<span>${f.toLocaleString("fr-FR")} Hz</span><span>${t}</span>`;$("touches").append(b);
+ b.onclick=()=>{montre(b,f);try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume();if(avant){const n=ctx.currentTime;avant.gain.cancelScheduledValues(n);avant.gain.setTargetAtTime(0,n,.01)}const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime,v=FORT[f];avant=g;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.3);g.gain.setValueAtTime(v,t+.9);g.gain.linearRampToValueAtTime(0,t+1.1);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.15)}catch(e){}};if(n==3)montre(b,f)});
+})();
 </script>
 <script data-goatcounter="https://audiolia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

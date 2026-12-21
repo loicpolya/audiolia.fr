@@ -81,6 +81,7 @@ section.clair,section.bande{padding:clamp(4.5rem,11vw,9rem) var(--marge)}
 .touches button[aria-pressed=true]{background:var(--laque2)}
 .outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,4vw,4rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:2.5rem;border-top:1px solid #6B3A4A}
 .outils h3{font-size:1.7rem;margin-bottom:.6rem;color:var(--champagne)}
+#technique>h2+.outils{margin-top:2rem}
 .promesses{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
 .promesses h2{position:sticky;top:2rem;align-self:start}
 .promesses dl>div{padding:0 0 2.4rem}
@@ -249,15 +250,7 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
 </section>
 
 <section class="laque bande" id="technique">
-  <div class="cochlee">
-    <svg id="spirale" viewBox="0 0 600 600" role="img" aria-label="Dessin de la cochlée, enroulée sur deux tours et demi. Les aigus sont perçus à l’entrée, les graves au centre."></svg>
-    <div>
-      <h2>Chaque son a sa place dans l’oreille</h2>
-      <p>La cochlée est une spirale de la taille d’un petit pois. Les aigus sont captés à l’entrée, les graves tout au centre. Un bon réglage se fait donc fréquence par fréquence.</p>
-      <div class="touches" id="touches" role="group" aria-label="Écouter une fréquence"></div>
-      <p class="note">Baissez le volume de votre appareil, puis touchez une ligne pour entendre le son.</p><p class="pedago pedago-sons">Ce n’est pas un test d’audition.</p>
-    </div>
-  </div>
+  <h2>Une technique au service de votre audition</h2>
   <div class="outils">
     <div><h3>Mesurer dans l’oreille</h3><p>Une sonde très fine vérifie le son réellement reçu près du tympan. Le réglage s’appuie sur votre oreille, pas sur une moyenne.</p></div>
     <div><h3>Tester dans le bruit</h3><p>C’est là que la gêne apparaît. Comparer la compréhension avec et sans appareil montre ce qu’il apporte vraiment.</p></div>
@@ -364,19 +357,6 @@ function maj(v){R.style.setProperty("--v",+R.value/100);const x=v??+R.value,aide
 let vie=0;const stop=()=>{cancelAnimationFrame(vie);vie=0};
 R.addEventListener("input",()=>{stop();maj()});R.addEventListener("pointerdown",stop);A.addEventListener("change",()=>{stop();maj()});
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const but=55;let t0;R.value=0;maj();const pas=t=>{t0??=t+900;const p=Math.max(0,Math.min(1,(t-t0)/7000)),v=but*(p*p*(3-2*p));R.value=v;maj(p<1?v:but);if(p<1)vie=requestAnimationFrame(pas)};const go=()=>{if(R.value==0&&!vie)vie=requestAnimationFrame(pas)};if("IntersectionObserver"in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();go()}},{threshold:.9});io.observe(R.closest(".reglage"))}else go()}else maj();
-/* cochlée : position des fréquences selon Greenwood (1990) */
-const sp=$("spirale"),TR=2.6*2*Math.PI,N=900,C=[],b=.105,cx=292,cy=318;let len=0;
-for(let i=0;i<=N;i++){const a=i/N*TR,r=262*Math.exp(-b*a)-12*i/N,p=[cx+r*Math.cos(a+.25),cy-r*Math.sin(a+.25),r];if(i)len+=Math.hypot(p[0]-C[i-1][0],p[1]-C[i-1][1]);p[3]=len;C.push(p)}
-const bord=s=>C.map((p,i)=>{const e=s*(19-11*i/N),q=(p[2]+e)/p[2];return(i?"L":"M")+(cx+(p[0]-cx)*q).toFixed(1)+" "+(cy+(p[1]-cy)*q).toFixed(1)}).join("");
-for(const s of [-1,-.33,.33,1])el(sp,"path",{d:bord(s),fill:"none",stroke:"#DCC7A3","stroke-width":Math.abs(s)==1?1.8:.7,opacity:Math.abs(s)==1?1:.55});
-for(let k=0;k<=110;k++){const i=Math.round(k/110*N),p=C[i],e=19-11*i/N;el(sp,"line",{x1:cx+(p[0]-cx)*(1-e/p[2]),y1:cy+(p[1]-cy)*(1-e/p[2]),x2:cx+(p[0]-cx)*(1+e/p[2]),y2:cy+(p[1]-cy)*(1+e/p[2]),stroke:"#DCC7A3","stroke-width":.6,opacity:.45})}
-const place=f=>{const x=Math.log10(f/165.4+.88)/2.1,l=(1-x)*len;return C.find(p=>p[3]>=l)||C[N]};
-const halo=el(sp,"circle",{r:26,fill:"#DCC7A3",opacity:0}),point=el(sp,"circle",{r:9,fill:"#F8FAFA",opacity:0});
-const SONS=[[8000,"le « s », le « f »"],[4000,"le « t », le « ch »"],[2000,"le « k », le « g »"],[1000,"la voyelle « a »"],[500,"le corps des voyelles"],[250,"la hauteur de la voix"],[125,"une voix d’homme très grave"]];
-/* niveau par fréquence : l’oreille et les haut-parleurs rendent moins bien les graves et les très aigus */
-const FORT={8000:.014,4000:.021,2000:.042,1000:.05,500:.075,250:.375,125:.65};let ctx,avant;const montre=(b,f)=>{for(const o of $("touches").children)o.setAttribute("aria-pressed",o===b);const p=place(f);for(const o of [halo,point]){o.setAttribute("cx",p[0]);o.setAttribute("cy",p[1])}halo.setAttribute("opacity",.35);point.setAttribute("opacity",1)};
-SONS.forEach(([f,t],n)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<span>${f.toLocaleString("fr-FR")} Hz</span><span>${t}</span>`;$("touches").append(b);
- b.onclick=()=>{montre(b,f);try{ctx??=new(window.AudioContext||webkitAudioContext)();ctx.resume();if(avant){const n=ctx.currentTime;avant.gain.cancelScheduledValues(n);avant.gain.setTargetAtTime(0,n,.01)}const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime,v=FORT[f];avant=g;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.3);g.gain.setValueAtTime(v,t+.9);g.gain.linearRampToValueAtTime(0,t+1.1);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.15)}catch(e){}};if(n==3)montre(b,f)});
 })();
 </script>
 <script data-goatcounter="https://audiolia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
