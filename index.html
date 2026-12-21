@@ -271,7 +271,7 @@ for(const k in Z)T[k]=el(c,"text",{class:"son",x:X(Math.max(250,Z[k][0])),y:Y(Z[
 const zone=el(c,"path",{fill:"none",stroke:"#DCC7A3","stroke-width":2.5,"stroke-linejoin":"round"}),pts=F.map(()=>el(c,"circle",{r:6,fill:"#34101C",stroke:"#DCC7A3","stroke-width":2}));
 const nomPerte=p=>p<=20?"Audition normale":p<=40?"Perte légère":p<=70?"Perte moyenne":p<=90?"Perte sévère":"Perte profonde";
 const R=$("perte"),A=$("aide");
-function maj(){const x=+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(aide?gain(f,x):0)),vis={};
+function maj(v){const x=v??+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(aide?gain(f,x):0)),vis={};
  for(const k in Z){const m=Z[k][1]-th(Z[k][0]);vis[k]=Math.max(0,Math.min(1,.5+m/14));T[k].style.opacity=.16+.84*vis[k]}
  for(const [i,k] of L){const v=vis[k];i.style.opacity=.05+.95*v;i.style.filter=v<.98?`blur(${((1-v)*.055).toFixed(3)}em)`:"none"}
  let d="";for(let o=0;o<=5.001;o+=.1){const f=250*2**o;d+=(d?"L":"M")+X(f).toFixed(1)+" "+Y(th(f)).toFixed(1)}zone.setAttribute("d",d);
@@ -281,7 +281,7 @@ function maj(){const x=+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(ai
  $("effet").textContent=aide&&moy<=20?"Ici, l’audition est normale : une aide auditive n’apporterait rien.":aide?"L’aide auditive redonne une partie des sons perdus, rarement tous. Le cerveau, qui ne les entendait plus, met du temps à s’y réhabituer. Nos rendez-vous de suivi servent à l’accompagner.":moy<=20?"Toute la phrase est perçue.":moy<=40?"Les sons les plus fins commencent à manquer. On devine le reste.":moy<=70?"La voix est là, mais la phrase demande un effort constant.":"Sans aide, il ne reste que des fragments."}
 let vie=0;const stop=()=>{cancelAnimationFrame(vie);vie=0};
 R.addEventListener("input",()=>{stop();maj()});R.addEventListener("pointerdown",stop);A.addEventListener("change",()=>{stop();maj()});
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const but=55;let t0;R.value=0;maj();const pas=t=>{t0??=t+900;const p=Math.max(0,Math.min(1,(t-t0)/2600));R.value=but*(p*p*(3-2*p));maj();if(p<1)vie=requestAnimationFrame(pas)};vie=requestAnimationFrame(pas)}else maj();
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const but=55;let t0;R.value=0;maj();const pas=t=>{t0??=t+900;const p=Math.max(0,Math.min(1,(t-t0)/7000)),v=but*(p*p*(3-2*p));R.value=v;maj(p<1?v:but);if(p<1)vie=requestAnimationFrame(pas)};vie=requestAnimationFrame(pas)}else maj();
 /* cochlée : position des fréquences selon Greenwood (1990) */
 const sp=$("spirale"),TR=2.6*2*Math.PI,N=900,C=[],b=.105,cx=292,cy=318;let len=0;
 for(let i=0;i<=N;i++){const a=i/N*TR,r=262*Math.exp(-b*a)-12*i/N,p=[cx+r*Math.cos(a+.25),cy-r*Math.sin(a+.25),r];if(i)len+=Math.hypot(p[0]-C[i-1][0],p[1]-C[i-1][1]);p[3]=len;C.push(p)}
