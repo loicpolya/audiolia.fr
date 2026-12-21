@@ -1,0 +1,12 @@
+Copyright (c) 2026 Loïc Polya-Somogyi. Tous droits réservés.
+
+Ce dépôt est consultable, mais il n'est pas sous licence libre. Aucune copie,
+réutilisation ou adaptation de ses textes, images ou code sans accord écrit :
+contact.audiolia@gmail.com
+
+L'auteur s'oppose à toute fouille de textes et de données, y compris pour
+l'entraînement d'intelligences artificielles (articles L. 122-5-3 et R. 122-28
+du Code de la propriété intellectuelle, article 4 de la directive (UE) 2019/790).
+
+All rights reserved. No text and data mining, no AI training.
+Les polices du dossier fonts restent soumises à leur propre licence.
