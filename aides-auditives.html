@@ -148,6 +148,54 @@ sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
 .source,.proprio,.contact p,#activites .proprio,#activites .source,#durete .source,footer details p{max-width:80rem}
 .marches>div:last-child:nth-child(odd){grid-column:1/-1}
 section.essentiel{background:var(--champagne);padding-top:clamp(3rem,5vw,5rem);padding-bottom:clamp(3rem,5vw,5rem);text-align:center}.essentiel p{max-width:78rem;margin:1.1rem auto 0;font-size:1.3125rem;line-height:1.55;text-wrap:balance}
+/* téléphone uniquement */
+.menu{display:none}
+@media(max-width:640px){
+.avis{font-size:.9375rem;line-height:1.4;padding-top:.55rem;padding-bottom:.55rem}
+.tete{padding-top:.75rem;padding-bottom:.75rem;gap:0 1rem}.marque{font-size:1.75rem}
+.menu{display:flex;align-items:center;gap:.7rem;min-height:3rem;padding:0;font:inherit;font-size:1.0625rem;color:var(--champagne);background:none;border:0;cursor:pointer}
+.menu i{position:relative;width:1.5rem;height:.55rem}.menu i::before,.menu i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .2s}.menu i::before{top:0}.menu i::after{bottom:0}
+.menu[aria-expanded=true] i::before{transform:translateY(3.65px) rotate(45deg)}.menu[aria-expanded=true] i::after{transform:translateY(-3.65px) rotate(-45deg)}
+.tete nav{flex-basis:100%}.menu[aria-expanded=false]+nav{display:none}
+.tete ul{display:block;padding:.75rem 0 1rem}.tete li a{display:block;padding:.7rem 0;font:300 1.5rem/1.25 Ysabeau,Optima,sans-serif;border-top:1px solid #6B3A4A}.tete .coupe{height:1.5rem;margin:0;background:none}
+.ouverture{padding-top:1.25rem;padding-bottom:3rem}
+.voix{font-size:17.5vw;line-height:1;margin-bottom:1.6rem}
+h1{font-size:1.55rem;line-height:1.25}.intro h1{font-size:2.1rem}h2{font-size:2.25rem}
+.terme{margin-top:.75rem}.reglage{margin-top:1.4rem}.reglage .effet{min-height:4.8em}
+.banc{gap:1rem}.legende{padding-left:0;padding-top:1rem;border-top:1px solid #6B3A4A}
+section.clair,section.bande{padding-top:3.5rem;padding-bottom:3.5rem}.tete-s{margin-bottom:2.25rem}
+/* parcours : un fil et ses étapes */
+.etapes{border:0}.etapes li{position:relative;gap:.15rem;padding:0 0 2rem 1.9rem;border:0}.etapes li:last-child{padding-bottom:0}
+.etapes li::before{content:"";position:absolute;left:.4rem;top:1.1rem;bottom:-.6rem;width:1px;background:#B79C6E}.etapes li:last-child::before{display:none}
+.etapes li::after{content:"";position:absolute;left:0;top:.5rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--champagne);border:1px solid #B79C6E}
+.etapes h3{font-size:1.7rem}.etapes p{margin-top:.2rem}
+.cochlee{gap:.5rem}.cochlee svg{width:88%;margin:-1.5rem auto -1rem}.cochlee h2{margin-bottom:1rem}.touches button{grid-template-columns:5.5rem 1fr;padding-left:.75rem}
+.outils{margin-top:2.75rem;padding-top:2.25rem;gap:1.75rem}
+.mots{gap:2rem}
+.promesses dl>div{border-top:1px solid var(--trait);padding:1.2rem 0 1.4rem}.promesses dl>div:last-child{padding-bottom:0}.promesses dt{font-size:1.6rem}.promesses dd{margin-top:.35rem}
+/* tableaux */
+.droits table:not([class]) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:baseline}.droits table:not([class]) td:nth-child(2){font-size:1.5rem;text-align:right}.droits table:not([class]) td:nth-child(3){grid-column:1/-1;color:var(--titane)}
+.droits .marques th{display:flex;justify-content:space-between;align-items:baseline}.marques th br{display:none}.droits .marques td:nth-child(2){font-size:1.6rem}
+.classes td[data-c]{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.9rem;padding:.55rem 0}.classes td[data-c]::before{line-height:1.35;padding-top:.15rem}.classes td+td{margin-top:0}.classes tbody th{padding-bottom:.4rem}
+.trio thead th{display:grid;grid-template-rows:2.4em auto auto;align-content:start;align-items:end}.trio thead th svg{margin:.6rem 0}.trio thead th span{align-self:start}
+.marches{margin-top:2rem}
+.choix tbody th,.choix tbody tr:first-child th{font:300 1.7rem/1.2 Ysabeau,Optima,sans-serif;color:var(--encre)}.choix tr{padding:1.2rem 0 1.1rem}
+.choix td{grid-template-columns:6.25rem minmax(0,1fr);gap:.9rem}.choix td::before{font-weight:400;color:var(--titane)}
+.choix tr:not(:first-child) td:nth-child(3)::before{content:"Générique"}.choix tr:not(:first-child) td:nth-child(4)::before{content:"Sur mesure"}
+.shore ul{grid-template-columns:minmax(0,1fr);gap:0}.shore li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:0 .9rem;align-items:baseline;border-top:1px solid var(--trait);padding:1.1rem 0}.shore b{font-size:1.4rem}.shore strong{margin:0}.shore span{grid-column:2}
+/* choix d'une forme ou d'une situation : deux par ligne */
+.vue{margin-top:1.5rem;gap:1.5rem 1rem}.onglets{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#6B3A4A;border:1px solid #6B3A4A}
+.onglets button{flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:.1rem;border:0;background:var(--laque);padding:.65rem .75rem}.onglets button:last-child:nth-child(odd){grid-column:1/-1}.onglets b{font-size:1.25rem}.onglets span{line-height:1.3}
+.fiches{margin-top:1.5rem}
+.choix tbody tr:first-child td+td{border-top:1px solid var(--trait)}
+/* titres alignés à gauche comme sur les autres pages */
+.duree .intro,.protec .tete-s,#activites .tete-s,.duree .st,.duree .source,#activites .proprio,#activites .source,#durete .source,.contact{text-align:left}
+.duree .intro p,.protec .tete-s p,#activites .tete-s p,.duree .source,#activites .proprio{text-wrap:pretty}
+.essentiel{padding-top:3rem;padding-bottom:3rem}
+.fondateur img{max-width:none;aspect-ratio:1}
+.contact .lien{display:block;text-align:center}
+footer{padding-top:1.5rem;padding-bottom:2rem}
+}
 </style>
 </head>
 <body>
@@ -156,7 +204,8 @@ section.essentiel{background:var(--champagne);padding-top:clamp(3rem,5vw,5rem);p
   <p class="avis">Audiolia est un centre en projet. Il ouvrira une fois le diplôme d’État de son fondateur obtenu ; aucun rendez-vous n’est proposé pour l’instant.</p>
   <header class="tete">
     <a class="marque" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
-    <nav aria-label="Navigation principale"><ul>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><i aria-hidden="true"></i>Menu</button>
+    <nav id="menu" aria-label="Navigation principale" onclick="if(event.target.closest('a'))this.previousElementSibling.setAttribute('aria-expanded','false')"><ul>
       <li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a href="index.html#contact">Contact</a></li><li class="coupe" aria-hidden="true"></li><li><a class="outil" aria-current="page" href="aides-auditives.html">Aides auditives</a></li><li><a class="outil" href="accessoires.html">Accessoires</a></li><li><a class="outil" href="protections.html">Protections auditives</a></li>
     </ul></nav>
   </header>
