@@ -7,6 +7,7 @@
 <meta name="description" content="Audiolia prépare un centre d’audition indépendant : écoute, mesure précise, prix clairs et suivi dans la durée.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#34101C">
+<link rel="canonical" href="https://audiolia.fr/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2334101C'/%3E%3Cpath d='M54 32A22 22 0 1 0 32 53A17 17 0 0 0 48 36A14 14 0 1 0 34 46A10 10 0 0 0 42 36A8 8 0 1 0 34 40' fill='none' stroke='%23DCC7A3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -34,6 +35,8 @@ a:hover{text-decoration-thickness:2px}
 .marque svg{width:2.1rem;height:2.1rem}
 .tete ul{display:flex;flex-wrap:wrap;gap:.25rem 1.9rem;list-style:none;padding:0;font-size:1.0625rem}
 .tete li a{display:inline-block;padding:.5rem 0;text-decoration:none}.tete li a:hover{text-decoration:underline}
+.tete .apart{border:1px solid var(--champagne);border-radius:99px;padding:.4rem 1.1rem}.tete .apart:hover,.tete .apart[aria-current]{background:var(--champagne);color:var(--encre);text-decoration:none}
+.tete ul{align-items:center}
 .ouverture{padding:clamp(1.5rem,4vh,3.5rem) var(--marge) clamp(3rem,7vh,5.5rem)}
 .voix{font-size:clamp(2.9rem,9.1vw,9.5rem);font-weight:250;line-height:1.02;letter-spacing:-.02em;margin-left:-.03em}
 .voix .m{display:inline-block;white-space:nowrap}
@@ -114,7 +117,7 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
   <header class="tete">
     <a class="marque" href="#contenu"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
     <nav aria-label="Navigation principale"><ul>
-      <li><a href="#parcours">Le parcours</a></li><li><a href="#technique">La technique</a></li><li><a href="#engagements">Nos engagements</a></li><li><a href="#droits">Vos droits</a></li><li><a href="#contact">Contact</a></li>
+      <li><a href="#parcours">Le parcours</a></li><li><a href="#technique">La technique</a></li><li><a href="#engagements">Nos engagements</a></li><li><a href="#droits">Vos droits</a></li><li><a href="#contact">Contact</a></li><li><a class="apart" href="aides-auditives.html">Les aides auditives</a></li>
     </ul></nav>
   </header>
   <main id="contenu">
