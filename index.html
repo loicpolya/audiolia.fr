@@ -121,21 +121,22 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 .source,.proprio,.contact p,#activites .proprio,#activites .source,#durete .source,footer details p{max-width:80rem}
 @media(min-width:901px){.mots{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.6fr)}}
 /* réglage de la perte : résultat au-dessus du curseur, interrupteur, message */
-.reglage{border-top:1px solid #6B3A4A;padding-top:1.25rem}
+.simu{font-size:clamp(1.55rem,1.95vw,2.1rem);line-height:1.2;color:var(--champagne);margin-bottom:.9rem}
+@media(min-width:641px){.simu{padding-left:10.1%}.banc .reglage{margin-top:2.5rem}}
 .reglage .tete-r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1.5rem}
 .reglage output{margin:0;font-size:1.9rem;font-weight:400;line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
-.reglage input[type=range]{--rail:linear-gradient(90deg,var(--champagne) var(--p,55%),#6B3A4A var(--p,55%));margin-top:.35rem}
-.reglage input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--rail)}
-.reglage input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--rail)}
-.reglage input[type=range]::-webkit-slider-thumb{margin-top:calc(2px - 1rem)}
-.reglage .bornes{display:flex;justify-content:space-between;font-size:1rem;line-height:1.3;color:#DCCDD1}
+.reglage input[type=range]{--rail:var(--champagne)}
+.reglage input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--rail)}
+.reglage input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--rail)}
+.reglage input[type=range]::-webkit-slider-thumb{margin-top:calc(1.5px - 1rem)}
+.axe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.1rem;align-items:center;margin-top:.5rem;font-size:1.0625rem;line-height:1.25;color:var(--champagne)}
 .reglage .coche{margin-top:.9rem;gap:1rem;font-weight:600}
 .coche input{width:3.25rem;height:1.8rem;border-radius:99px;border-width:2px;display:block;position:relative;transition:background .2s}
 .coche input::after,.coche input:checked::after{content:"";position:absolute;left:.2rem;top:50%;width:1.15rem;height:1.15rem;margin-top:-.575rem;border-radius:50%;background:var(--champagne);transition:transform .2s}
 .coche input:checked{background:var(--champagne)}.coche input:checked::after{background:var(--laque);transform:translateX(1.4rem)}
 .reglage .effet{max-width:none;margin-top:.6rem;color:#DCCDD1}.reglage .effet b{font-weight:400;color:var(--nacre);display:block}
 @media(max-width:1199px){.reglage .tete-r{display:block}}
-@media(max-width:640px){.reglage .coche{gap:.75rem;font-size:min(1.0625rem,4.2vw)}.reglage output{font-size:min(1.8rem,7vw);white-space:nowrap}}
+@media(max-width:640px){.axe{grid-template-columns:4.1rem minmax(0,1fr) 3.4rem;gap:.8rem;font-size:1rem}.axe span:last-child{text-align:right}.reglage .coche{gap:.75rem;font-size:min(1.0625rem,4.2vw)}.reglage output{font-size:min(1.8rem,7vw);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.coche input,.coche input::after{transition:none!important}}
 /* contact aéré, puis alerte de santé dans un bandeau doré */
 #contact p{font-size:1.25rem;line-height:1.6;max-width:none}#contact .lien{font-weight:600;font-size:1.1875rem;padding:1.05rem 2.25rem;margin:2.25rem 0 0}
@@ -156,8 +157,8 @@ section.alerte{background:var(--champagne);color:var(--encre);padding:2.25rem va
 .ouverture{padding-top:1.25rem;padding-bottom:3rem}
 .voix{font-size:17.5vw;line-height:1;margin-bottom:1.6rem}
 h1{font-size:1.55rem;line-height:1.25}.intro h1{font-size:2.1rem}h2{font-size:2.25rem}
-.terme{margin-top:.75rem}.reglage{margin-top:1.4rem}.reglage .effet{min-height:4.8em}
-.banc{gap:1rem}.legende{padding-left:0;padding-top:1rem;border-top:1px solid #6B3A4A}
+.terme{margin-top:.75rem}.reglage{margin-top:1.75rem}.reglage .effet{min-height:4.8em}
+.banc{gap:1rem}.legende{padding-left:0}
 section.clair,section.bande{padding-top:3.5rem;padding-bottom:3.5rem}.tete-s{margin-bottom:2.25rem}
 /* parcours : un fil et ses étapes */
 .etapes{border:0}.etapes li{position:relative;gap:.15rem;padding:0 0 2rem 1.9rem;border:0}.etapes li:last-child{padding-bottom:0}
@@ -210,16 +211,15 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
       <div>
         <p class="voix"><span class="sr">« Tu viens chercher les fraises avec moi ? »</span><span id="phrase" aria-hidden="true"></span></p>
         <h1>Quand l’audition baisse avec l’âge, les consonnes s’effacent souvent les premières. On entend encore, mais on ne comprend plus.</h1>
-        <p class="terme">C’est ce que nous, professionnels, appelons la presbyacousie.</p>
         <div class="reglage">
           <div class="tete-r"><label for="perte">Faites varier la perte auditive</label><output id="etat" for="perte"></output></div>
-          <input type="range" id="perte" min="0" max="100" value="55">
-          <div class="bornes" aria-hidden="true"><span>Audition normale</span><span>Perte sévère</span></div>
+          <div class="axe"><span aria-hidden="true">Audition normale</span><input type="range" id="perte" min="0" max="100" value="55"><span aria-hidden="true">Perte sévère</span></div>
           <label class="coche"><input type="checkbox" role="switch" id="aide">Avec une aide auditive bien réglée</label>
           <p class="effet" id="effet"></p>
         </div>
       </div>
       <div>
+        <h2 class="simu">Simulateur de presbyacousie</h2>
         <svg class="courbe" id="courbe" viewBox="0 0 613 406" role="img" aria-label="Audiogramme simplifié : la courbe descend dans les aigus et les sons de la parole situés au-dessus d’elle cessent d’être perçus."></svg>
         <div class="legende"><p><strong>Perte auditive en dB HL :</strong> plus la courbe descend, plus la perte est importante. En haut, la fréquence en Hz, du grave à l’aigu.</p><p>Les sons placés au-dessus de la courbe ne sont plus perçus. Cette illustration est simplifiée : elle ne remplace pas un examen.</p></div>
       </div>
@@ -349,7 +349,7 @@ function maj(v){const x=v??+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)
  let d="";for(let o=0;o<=5.001;o+=.1){const f=250*2**o;d+=(d?"L":"M")+X(f).toFixed(1)+" "+Y(th(f)).toFixed(1)}zone.setAttribute("d",d);
  F.forEach((f,n)=>{pts[n].setAttribute("cx",X(f));pts[n].setAttribute("cy",Y(th(f)))});
  const moy=Math.round([500,1000,2000,4000].reduce((s,f)=>s+Math.min(112,seuil(f,x)),0)/4),t=`${nomPerte(moy)} : ${moy} dB HL`;
- $("etat").textContent=t;R.style.setProperty("--p",x+"%");R.setAttribute("aria-valuetext",t);
+ $("etat").textContent=t;R.setAttribute("aria-valuetext",t);
  const msg=aide&&moy<=20?"Ici, l’audition est normale : une aide auditive n’apporterait rien.":aide?"L’aide auditive redonne une partie des sons perdus, rarement tous. Le cerveau, qui ne les entendait plus, met du temps à s’y réhabituer. Nos rendez-vous de suivi servent à l’accompagner.":moy<=20?"Toute la phrase est perçue.":moy<=40?"Les sons les plus fins commencent à manquer. On devine le reste.":moy<=70?"La voix est là, mais la phrase demande un effort constant.":"Sans aide, il ne reste que des fragments.",[un,...suite]=msg.split(/(?<=\.) /),gros=document.createElement("b");gros.textContent=un;$("effet").replaceChildren(gros,suite.join(" "))}
 let vie=0;const stop=()=>{cancelAnimationFrame(vie);vie=0};
 R.addEventListener("input",()=>{stop();maj()});R.addEventListener("pointerdown",stop);A.addEventListener("change",()=>{stop();maj()});
