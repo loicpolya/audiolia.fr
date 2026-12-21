@@ -135,7 +135,7 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 .coche input:checked{background:var(--champagne)}.coche input:checked::after{background:var(--laque);transform:translateX(1.4rem)}
 .reglage .effet{max-width:none;margin-top:.6rem;color:#DCCDD1}.reglage .effet b{font-weight:400;color:var(--nacre);display:block}
 @media(max-width:1199px){.reglage .tete-r{display:block}}
-@media(max-width:640px){.reglage .coche{gap:.75rem;font-size:1.0625rem}}
+@media(max-width:640px){.reglage .coche{gap:.75rem;font-size:min(1.0625rem,4.2vw)}.reglage output{font-size:min(1.8rem,7vw);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.coche input,.coche input::after{transition:none!important}}
 /* téléphone uniquement */
 .menu{display:none}
