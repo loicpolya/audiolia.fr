@@ -35,7 +35,7 @@ a:hover{text-decoration-thickness:2px}
 .marque svg{width:2.1rem;height:2.1rem}
 .tete ul{display:flex;flex-wrap:wrap;gap:.25rem 1.9rem;list-style:none;padding:0;font-size:1.0625rem}
 .tete li a{display:inline-block;padding:.5rem 0;text-decoration:none}.tete li a:hover{text-decoration:underline}
-.tete .apart{border:1px solid var(--champagne);border-radius:99px;padding:.4rem 1.1rem}.tete .apart:hover,.tete .apart[aria-current]{background:var(--champagne);color:var(--encre);text-decoration:none}
+.tete [aria-current]{color:var(--champagne);text-decoration:underline}
 .tete ul{align-items:center}
 .ouverture{padding:clamp(1.5rem,4vh,3.5rem) var(--marge) clamp(3rem,7vh,5.5rem)}
 .voix{font-size:clamp(2.9rem,9.1vw,9.5rem);font-weight:250;line-height:1.02;letter-spacing:-.02em;margin-left:-.03em}
@@ -128,6 +128,12 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 .marques thead th{border-top:0;color:var(--titane);font-size:1rem;padding-top:0}.marques th span{color:var(--titane);font-size:1rem}.droits .marques td:nth-child(2){width:70%}.proprio{margin-top:2rem;max-width:46rem}
 @media(max-width:900px){.intro,.trois,.criteres{grid-template-columns:minmax(0,1fr)}.vue{grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:1rem}.onglets{grid-column:1/-1}.vue figure svg{height:auto;min-height:0}.types text{font-size:22px}.jauge text{font-size:14px}.onglets b{font-size:1.4rem}}
 @media(max-width:640px){.marques thead{display:none}}
+.classes{width:100%;border-collapse:collapse}.classes th,.classes td{text-align:left;vertical-align:baseline;padding:1rem 2rem 1rem 0;border-top:1px solid var(--trait);width:39%}.classes tr>:first-child{width:22%}.classes thead th,.classes thead td{border-top:0}.classes thead th{font:300 clamp(1.7rem,2.3vw,2.3rem)/1.2 Ysabeau,Optima,sans-serif}.classes thead span{display:block;font:400 1rem/1.5 Atkinson,sans-serif;color:var(--titane)}.classes tbody th{font-weight:400;color:var(--titane)}
+.paliers{margin-top:3.5rem}.paliers h3{font-size:clamp(1.7rem,2.3vw,2.3rem);margin-bottom:1.5rem}.paliers dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem clamp(1.5rem,4vw,4rem)}.paliers dt{font-weight:600}.paliers dd{margin:.3rem 0 0;color:var(--titane)}
+@media(max-width:900px){.paliers dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.classes thead{display:none}.classes tr{display:block;border-top:1px solid var(--trait);padding:1.1rem 0}.classes th,.classes td,.classes tr>:first-child{display:block;width:auto;border:0;padding:.2rem 0}.classes tbody th{font:300 1.6rem/1.2 Ysabeau,Optima,sans-serif;color:var(--encre)}.classes td[data-c]::before{content:attr(data-c);display:block;color:var(--titane);font-size:1rem}.classes td+td{margin-top:.5rem}}
+@media(min-width:901px) and (max-width:1500px){.tete{gap:.75rem 1.5rem}.tete ul{gap:.25rem 1.15rem;font-size:1rem}.marque{font-size:1.7rem}}
+sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
 </style>
 </head>
 <body>
@@ -137,7 +143,7 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
   <header class="tete">
     <a class="marque" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
     <nav aria-label="Navigation principale"><ul>
-      <li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a href="index.html#contact">Contact</a></li><li><a class="apart" aria-current="page" href="aides-auditives.html">Les aides auditives</a></li>
+      <li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a aria-current="page" href="aides-auditives.html">Aides auditives</a></li><li><a href="accessoires.html">Accessoires</a></li><li><a href="index.html#contact">Contact</a></li>
     </ul></nav>
   </header>
   <main id="contenu">
@@ -180,6 +186,24 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
     <div><dt>Votre conduit</dt><dd>Sa forme, sa largeur et l’état de la peau excluent parfois les modèles les plus profonds.</dd></div>
     <div><dt>Vos journées</dt><dd>Le téléphone, les réunions, le sport ou l’atelier ne demandent pas les mêmes fonctions.</dd></div>
   </dl>
+</section>
+<section class="clair" id="gammes">
+  <div class="tete-s"><h2>100 % Santé, milieu ou haut de gamme : ça change quoi ?</h2><p>La loi ne connaît que deux classes. « Milieu » et « haut de gamme » sont des mots commerciaux : ils désignent des niveaux à l’intérieur de la classe II, et chaque marque a les siens.</p></div>
+  <table class="classes"><thead><tr><td></td><th scope="col">Classe I<span>L’offre 100 % Santé</span></th><th scope="col">Classe II<span>Du milieu au haut de gamme</span></th></tr></thead><tbody>
+    <tr><th scope="row">Prix par oreille</th><td data-c="Classe I">950 € au maximum à partir de 20 ans, 1 400 € avant</td><td data-c="Classe II">Libre, il varie d’un centre à l’autre</td></tr>
+    <tr><th scope="row">À votre charge</th><td data-c="Classe I"><strong>0 €</strong> avec une mutuelle responsable ou la Complémentaire santé solidaire</td><td data-c="Classe II">Selon votre mutuelle : demandez-lui une estimation à partir du devis</td></tr>
+    <tr><th scope="row">Formes</th><td data-c="Classe I">Contour, micro-contour ou intra-auriculaire</td><td data-c="Classe II">Les mêmes, avec plus de modèles</td></tr>
+    <tr><th scope="row">Réglage du son</th><td data-c="Classe I">Au moins 12 canaux, ou 8 avec des fonctions en plus</td><td data-c="Classe II">La même base, souvent 20 canaux ou plus</td></tr>
+    <tr><th scope="row">Fonctions en plus</th><td data-c="Classe I">Au moins 3, par exemple la connexion sans fil ou la réduction du bruit du vent</td><td data-c="Classe II">Au moins 6, plus une option avancée : batterie rechargeable, 20 canaux, sons très aigus ou bruits soudains atténués</td></tr>
+    <tr class="egal"><th scope="row">Essai, garantie, suivi</th><td colspan="2">Identiques : 30 jours d’essai au minimum, 4 ans de garantie, et un suivi compris dans le prix</td></tr>
+  </tbody></table>
+  <div class="paliers"><h3>Alors, pourquoi payer plus ?</h3><dl>
+    <div><dt>Au calme, en petit groupe</dt><dd>À la maison ou à deux, un appareil 100 % Santé bien réglé peut suffire.</dd></div>
+    <div><dt>Dans le bruit</dt><dd>C’est surtout là que les gammes se distinguent. En montant, l’appareil trie en général mieux les voix et s’adapte davantage tout seul.</dd></div>
+    <div><dt>Avec plus de confort</dt><dd>Recharge sans pile, appels et musique dans les oreilles, format plus discret : utile, mais pas indispensable à tous.</dd></div>
+  </dl><p class="proprio">Le prix ne dit pas si vous entendrez mieux : l’essai, si. Demandez à essayer un appareil 100 % Santé avant de choisir. S’il vous convient dans votre vie de tous les jours, rien n’oblige à payer plus.</p></div>
+  <p class="source">Au 1<sup>er</sup> janvier 2027, la part remboursée par la Sécurité sociale doit baisser : de 60 % à 50 % d’une base de 400 € par oreille, selon un projet qui n’était pas encore publié mi-décembre 2026. Le 100 % Santé reste sans reste à charge avec une mutuelle responsable.</p>
+  <p class="source">Informations vérifiées en décembre 2026. Sources : <a href="https://www.ameli.fr/assure/remboursements/rembourse/soins-protheses-dentaires-optique-audition/protheses-auditives">Assurance maladie, aides auditives</a>, <a href="https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000037615111">arrêté du 14 novembre 2018</a> et <a href="https://www.ouiemagazine.net/2026/12/07/le-remboursement-amo-des-aides-auditives-devrait-baisser-de-40-euros-par-oreille-en-2027/">L’Ouïe Magazine, remboursement 2027</a>.</p>
 </section>
 <section class="clair droits" id="marques">
   <div class="tete-s"><h2>Beaucoup de marques, cinq groupes</h2><p>Deux marques d’un même groupe partagent souvent une partie de leur technologie. Le réglage et le suivi comptent autant que le nom sur l’appareil.</p></div>

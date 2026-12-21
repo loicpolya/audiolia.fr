@@ -35,7 +35,7 @@ a:hover{text-decoration-thickness:2px}
 .marque svg{width:2.1rem;height:2.1rem}
 .tete ul{display:flex;flex-wrap:wrap;gap:.25rem 1.9rem;list-style:none;padding:0;font-size:1.0625rem}
 .tete li a{display:inline-block;padding:.5rem 0;text-decoration:none}.tete li a:hover{text-decoration:underline}
-.tete .apart{border:1px solid var(--champagne);border-radius:99px;padding:.4rem 1.1rem}.tete .apart:hover,.tete .apart[aria-current]{background:var(--champagne);color:var(--encre);text-decoration:none}
+.tete [aria-current]{color:var(--champagne);text-decoration:underline}
 .tete ul{align-items:center}
 .ouverture{padding:clamp(1.5rem,4vh,3.5rem) var(--marge) clamp(3rem,7vh,5.5rem)}
 .voix{font-size:clamp(2.9rem,9.1vw,9.5rem);font-weight:250;line-height:1.02;letter-spacing:-.02em;margin-left:-.03em}
@@ -109,6 +109,7 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 @media(max-width:900px){.mots{grid-template-columns:minmax(0,1fr)}.mots div{display:block}.banc,.tete-s,.cochlee,.promesses,.fondateur,.outils{grid-template-columns:minmax(0,1fr)}.promesses h2{position:static}.etapes li{grid-template-columns:minmax(0,1fr)}.fondateur img{max-width:22rem}.voix{font-size:clamp(2.9rem,14vw,6rem)}.courbe text{font-size:19px}.courbe .son{font-size:27px}}
 @media(max-width:640px){body{font-size:1.125rem}.tete ul{gap:0 1.25rem;font-size:1rem}.droits tr{display:block;border-top:1px solid var(--trait);padding:1rem 0}.droits th,.droits td{display:block;width:auto!important;border:0;padding:.15rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.courbe .son{transition:none}}
+@media(min-width:901px) and (max-width:1500px){.tete{gap:.75rem 1.5rem}.tete ul{gap:.25rem 1.15rem;font-size:1rem}.marque{font-size:1.7rem}}
 </style>
 </head>
 <body>
@@ -118,7 +119,7 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
   <header class="tete">
     <a class="marque" href="#contenu"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
     <nav aria-label="Navigation principale"><ul>
-      <li><a href="#parcours">Le parcours</a></li><li><a href="#technique">La technique</a></li><li><a href="#engagements">Nos engagements</a></li><li><a href="#droits">Vos droits</a></li><li><a href="#contact">Contact</a></li><li><a class="apart" href="aides-auditives.html">Les aides auditives</a></li>
+      <li><a href="#parcours">Le parcours</a></li><li><a href="#technique">La technique</a></li><li><a href="#engagements">Nos engagements</a></li><li><a href="#droits">Vos droits</a></li><li><a href="aides-auditives.html">Aides auditives</a></li><li><a href="accessoires.html">Accessoires</a></li><li><a href="#contact">Contact</a></li>
     </ul></nav>
   </header>
   <main id="contenu">
