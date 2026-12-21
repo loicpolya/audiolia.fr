@@ -126,9 +126,13 @@ footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details 
 .reglage .tete-r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1.5rem}
 .reglage output{margin:0;font-size:1.9rem;font-weight:400;line-height:1.2;font-variant-numeric:lining-nums tabular-nums}
 .reglage input[type=range]{--rail:var(--champagne)}
-.reglage input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--rail)}
-.reglage input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--rail)}
-.reglage input[type=range]::-webkit-slider-thumb{margin-top:calc(1.5px - 1rem)}
+.reglage input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--rail)}
+.reglage input[type=range]::-moz-range-track{height:1px;background:var(--rail)}
+.reglage input[type=range]::-webkit-slider-thumb{margin-top:-1rem}
+#perte{--v:.55;--p:calc(1rem + (100% - 2rem)*var(--v))}
+#perte::-webkit-slider-runnable-track{height:3px;background:linear-gradient(var(--rail),var(--rail)) 0 50%/var(--p) 1px no-repeat,linear-gradient(var(--rail),var(--rail)) 100% 50%/calc(100% - var(--p)) 3px no-repeat}
+#perte::-moz-range-track{height:3px;background:linear-gradient(var(--rail),var(--rail)) 0 50%/var(--p) 1px no-repeat,linear-gradient(var(--rail),var(--rail)) 100% 50%/calc(100% - var(--p)) 3px no-repeat}
+#perte::-webkit-slider-thumb{margin-top:calc(1.5px - 1rem)}
 .axe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1.1rem;align-items:center;margin-top:.5rem;font-size:1.0625rem;line-height:1.25;color:var(--champagne)}
 .reglage .coche{margin-top:.9rem;gap:1rem;font-weight:600}
 .coche input{width:3.25rem;height:1.8rem;border-radius:99px;border-width:2px;display:block;position:relative;transition:background .2s}
@@ -346,7 +350,7 @@ for(const k in Z)T[k]=el(c,"text",{class:"son",x:X(Math.max(250,Z[k][0])),y:Y(Z[
 const zone=el(c,"path",{fill:"none",stroke:"#DCC7A3","stroke-width":2.5,"stroke-linejoin":"round"}),pts=F.map(()=>el(c,"circle",{r:6,fill:"#34101C",stroke:"#DCC7A3","stroke-width":2}));
 const nomPerte=p=>p<=20?"Audition normale":p<=40?"Perte légère":p<=70?"Perte moyenne":p<=90?"Perte sévère":"Perte profonde";
 const R=$("perte"),A=$("aide");
-function maj(v){const x=v??+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(aide?gain(f,x):0)),vis={};
+function maj(v){R.style.setProperty("--v",+R.value/100);const x=v??+R.value,aide=A.checked,th=f=>Math.min(112,seuil(f,x)-(aide?gain(f,x):0)),vis={};
  for(const k in Z){const m=Z[k][1]-th(Z[k][0]);vis[k]=Math.max(0,Math.min(1,.5+m/14));T[k].style.opacity=.16+.84*vis[k]}
  for(const [i,k] of L){const v=vis[k];i.style.opacity=.05+.95*v;i.style.filter=v<.98?`blur(${((1-v)*.055).toFixed(3)}em)`:"none"}
  let d="";for(let o=0;o<=5.001;o+=.1){const f=250*2**o;d+=(d?"L":"M")+X(f).toFixed(1)+" "+Y(th(f)).toFixed(1)}zone.setAttribute("d",d);
