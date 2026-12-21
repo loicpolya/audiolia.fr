@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Du nerf auditif au cerveau | Audiolia</title>
+<meta name="description" content="Les relais de l’audition, l’attention, le développement de l’enfant et la plasticité du cerveau, expliqués simplement.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#34101C">
+<link rel="canonical" href="https://audiolia.fr/pedagogie-cerveau.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2334101C'/%3E%3Cpath d='M54 32A22 22 0 1 0 32 53A17 17 0 0 0 48 36A14 14 0 1 0 34 46A10 10 0 0 0 42 36A8 8 0 1 0 34 40' fill='none' stroke='%23DCC7A3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Ysabeau;src:url(fonts/ysabeau.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--laque:#34101C;--laque2:#4A1A2A;--porcelaine:#EEF1F1;--nacre:#F8FAFA;--champagne:#DCC7A3;--encre:#2A1219;--titane:#5C5F66;--trait:#C9CFD1;--marge:clamp(1.25rem,5vw,5.5rem)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 1.1875rem/1.6 Atkinson,system-ui,sans-serif;color:var(--encre);background:var(--porcelaine)}
+h1,h2,h3,.voix{font-family:Ysabeau,Optima,Candara,sans-serif;font-weight:300;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.25rem);letter-spacing:-.012em}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--champagne);outline-offset:4px;border-radius:2px}
+.clair :focus-visible{outline-color:var(--laque)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut{position:absolute;left:1rem;top:-5rem;background:var(--nacre);color:var(--encre);padding:.75rem 1.25rem;z-index:9}.saut:focus{top:1rem}
+
+/* ouverture */
+.laque{background:var(--laque);color:var(--nacre)}
+.avis{background:var(--champagne);color:var(--encre);padding:.6rem var(--marge);font-size:1rem;line-height:1.45}
+.tete{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 2.5rem;padding:1.5rem var(--marge)}
+.marque{display:flex;align-items:center;gap:.7rem;font:400 1.9rem/1 Ysabeau,Optima,sans-serif;letter-spacing:.02em;text-decoration:none}
+.marque svg{width:2.1rem;height:2.1rem}
+.tete ul{display:flex;flex-wrap:wrap;gap:.25rem 1.9rem;list-style:none;padding:0;font-size:1.0625rem}
+.tete li a{display:inline-block;padding:.5rem 0;text-decoration:none}.tete li a:hover{text-decoration:underline}
+.tete ul{align-items:center}
+.ouverture{padding:clamp(1.5rem,4vh,3.5rem) var(--marge) clamp(3rem,7vh,5.5rem)}
+.voix{font-size:clamp(2.9rem,9.1vw,9.5rem);font-weight:250;line-height:1.02;letter-spacing:-.02em;margin-left:-.03em}
+.voix .m{display:inline-block;white-space:nowrap}
+.voix i{font-style:normal;will-change:opacity,filter}
+.banc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.voix{margin-bottom:clamp(2rem,5vh,3.5rem)}
+.voix br{display:none}
+h1{font-size:clamp(1.75rem,2.7vw,2.5rem);line-height:1.2}
+.terme{margin-top:1rem}
+.reglage{margin-top:2rem}
+.reglage label{display:block}
+.reglage output{display:block;font:300 1.75rem/1.25 Ysabeau,Optima,sans-serif;color:var(--champagne);margin-top:.15rem;font-variant-numeric:tabular-nums}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:3rem;background:none;cursor:grab;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--champagne)}
+input[type=range]::-moz-range-track{height:1px;background:var(--champagne)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2rem;height:2rem;margin-top:-1rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF9EC,var(--champagne) 55%,#A98F66);border:0;box-shadow:0 0 0 5px var(--laque)}
+input[type=range]::-moz-range-thumb{width:2rem;height:2rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF9EC,var(--champagne) 55%,#A98F66);border:0;box-shadow:0 0 0 5px var(--laque)}
+.coche{display:flex!important;gap:.8rem;align-items:center;min-height:3rem;cursor:pointer}
+.coche input{appearance:none;-webkit-appearance:none;flex:none;width:1.6rem;height:1.6rem;border:1px solid var(--champagne);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.coche input:checked::after{content:"";width:.9rem;height:.9rem;border-radius:50%;background:var(--champagne)}
+.note{font-size:1rem;color:#DCCDD1;margin-top:.75rem;max-width:34rem}
+.reglage .effet{min-height:5em;margin-top:.5rem;max-width:34rem}
+/* 62/613 : aligne la légende sur le bord gauche du graphique */
+.legende{padding-left:10.1%;margin-top:1.1rem;font-size:1rem;color:#DCCDD1}.legende p+p{margin-top:.5rem}.legende strong{font-weight:600;color:var(--nacre)}
+.courbe{width:100%;height:auto;display:block;overflow:visible}
+.courbe text{font-family:Atkinson,sans-serif;fill:#DCCDD1;font-size:14px}
+.courbe .son{font:400 21px Ysabeau,Optima,sans-serif;fill:var(--nacre);transition:opacity .2s}
+
+/* corps */
+section.clair,section.bande{padding:clamp(4.5rem,11vw,9rem) var(--marge)}
+.tete-s{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.5rem clamp(2rem,6vw,6rem);align-items:end;margin-bottom:clamp(2.5rem,6vw,5rem)}
+.tete-s p{max-width:34rem}
+.etapes{list-style:none;padding:0;border-top:1px solid var(--trait)}
+.etapes li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:.5rem clamp(1.5rem,4vw,4rem);padding:1.9rem 0;border-bottom:1px solid var(--trait);align-items:baseline}
+.etapes h3{font-size:clamp(1.75rem,2.6vw,2.4rem)}
+.etapes span{color:var(--titane)}
+.cochlee{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.cochlee svg{width:100%;height:auto;display:block}
+.cochlee h2{margin-bottom:1.5rem}
+.touches{display:grid;margin:1.75rem 0 1rem;border-top:1px solid #6B3A4A}
+.touches button{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #6B3A4A;padding:.6rem .25rem;min-height:2.9rem;cursor:pointer;font-variant-numeric:tabular-nums}
+.touches button:hover,.touches button[aria-pressed=true]{color:var(--champagne)}
+.touches button[aria-pressed=true]{background:var(--laque2)}
+.outils{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(2rem,4vw,4rem);margin-top:clamp(3.5rem,7vw,6rem);padding-top:2.5rem;border-top:1px solid #6B3A4A}
+.outils h3{font-size:1.7rem;margin-bottom:.6rem;color:var(--champagne)}
+.promesses{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem)}
+.promesses h2{position:sticky;top:2rem;align-self:start}
+.promesses dl>div{padding:0 0 2.4rem}
+.promesses dt{font:300 clamp(1.7rem,2.9vw,2.6rem)/1.18 Ysabeau,Optima,sans-serif;text-wrap:balance}
+.promesses dd{margin:.6rem 0 0;color:var(--titane);max-width:36rem}
+.droits{background:var(--nacre)}
+.droits table{width:100%;border-collapse:collapse}
+.droits th,.droits td{text-align:left;vertical-align:baseline;padding:1.15rem 1.5rem 1.15rem 0;border-top:1px solid var(--trait)}
+.droits th{font-weight:400;width:30%}
+.droits td:nth-child(2){font:300 clamp(1.5rem,2.2vw,2rem)/1.2 Ysabeau,Optima,sans-serif;width:28%;font-variant-numeric:lining-nums}
+.source{font-size:1rem;color:var(--titane);margin-top:1.75rem;max-width:46rem}
+.fondateur{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6vw,6rem);align-items:center}
+.fondateur img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;display:block}
+.fondateur h2{margin-bottom:1.5rem}.fondateur p+p{margin-top:1rem}.fondateur p{max-width:38rem}
+.contact h2{max-width:16ch}
+.contact .lien{display:inline-block;margin:2rem 0 1rem;padding:.95rem 1.9rem;background:var(--champagne);color:var(--encre);text-decoration:none;border-radius:99px}
+.contact .lien:hover{background:var(--nacre)}
+.contact p{max-width:36rem;margin-top:1.25rem}
+.contact .note{font-size:1em;font-weight:700;color:inherit}
+footer{padding:2.5rem var(--marge) 3rem;border-top:1px solid #6B3A4A;font-size:1rem;color:#DCCDD1}
+footer summary{cursor:pointer;padding:.5rem 0;color:var(--nacre)}footer details p{max-width:46rem;margin-top:.6rem}
+/* ordinateur : tailles resserrées pour que le curseur soit visible sans défiler */
+@media(min-width:901px){.tete{padding-top:1.1rem;padding-bottom:1.1rem}.ouverture{padding-top:1.25rem;padding-bottom:3.5rem}.voix{font-size:5.15vw;line-height:1.08;margin-bottom:1.5rem}.voix br{display:inline}.banc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw}.courbe{margin-top:.75rem}h1{font-size:clamp(1.55rem,1.95vw,2.1rem)}.terme{margin-top:.75rem}.reglage{margin-top:1.35rem}.reglage output{font-size:1.55rem}h2{font-size:clamp(2.1rem,3.3vw,3.4rem)}section.clair,section.bande{padding-top:clamp(4rem,6.5vw,6.5rem);padding-bottom:clamp(4rem,6.5vw,6.5rem)}.tete-s{margin-bottom:3rem}.etapes li{padding:1.35rem 0}.etapes h3{font-size:clamp(1.5rem,1.9vw,1.95rem)}.cochlee svg{max-width:32rem;margin:0 auto}.touches button{min-height:2.75rem;padding:.45rem .25rem}.outils{margin-top:3.5rem;padding-top:2rem}.outils h3{font-size:1.5rem}.promesses dt{font-size:clamp(1.45rem,2vw,2rem)}.promesses dl>div{padding-bottom:1.75rem}.droits td:nth-child(2){font-size:clamp(1.35rem,1.7vw,1.7rem)}.droits th,.droits td{padding-top:.95rem;padding-bottom:.95rem}.fondateur img{max-width:26rem}}
+@media(max-width:900px){.banc,.tete-s,.cochlee,.promesses,.fondateur,.outils{grid-template-columns:minmax(0,1fr)}.promesses h2{position:static}.etapes li{grid-template-columns:minmax(0,1fr)}.fondateur img{max-width:22rem}.voix{font-size:clamp(2.9rem,14vw,6rem)}.courbe text{font-size:19px}.courbe .son{font-size:27px}}
+@media(max-width:640px){body{font-size:1.125rem}.tete ul{gap:0 1.25rem;font-size:1rem}.droits tr{display:block;border-top:1px solid var(--trait);padding:1rem 0}.droits th,.droits td{display:block;width:auto!important;border:0;padding:.15rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.courbe .son{transition:none}}
+
+/* page des aides auditives */
+.types text{font-family:Atkinson,sans-serif;font-size:14px;fill:#DCCDD1}
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1rem 5vw;align-items:end}.intro h1{font-size:clamp(2rem,3.1vw,3.3rem);line-height:1.12}
+.vue{display:grid;grid-template-columns:minmax(15rem,4fr) minmax(0,3fr) minmax(0,5fr);gap:clamp(1.5rem,3vw,3.5rem);align-items:end;margin-top:2rem}
+.onglets{display:grid;align-self:center;border-top:1px solid #6B3A4A}
+.onglets button{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1rem;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid #6B3A4A;padding:.7rem .75rem;min-height:3.2rem;text-align:left;cursor:pointer}
+.onglets b{font:300 1.55rem/1.2 Ysabeau,Optima,sans-serif}.onglets span{font-size:1rem;color:#DCCDD1}
+.onglets button:hover b{color:var(--champagne)}.onglets [aria-selected=true]{background:var(--laque2);box-shadow:inset 3px 0 0 var(--champagne)}.onglets [aria-selected=true] b{color:var(--champagne)}
+.vue figure{margin:0}.vue figure svg{display:block;width:100%;height:min(46vh,24rem);min-height:15rem}.vue figcaption{text-align:center;font-size:1rem;color:#DCCDD1;margin-top:.6rem}
+.d{display:none}[data-type=bte] .bte,[data-type=ric] .ric,[data-type=ite] .ite,[data-type=cic] .cic,[data-type=lyric] .lyric{display:inline}
+.fiches{margin-top:2.25rem;padding-top:1.75rem;border-top:1px solid #6B3A4A}
+.fiches h2{font-size:clamp(1.8rem,2.4vw,2.4rem)}.fiches small{font-size:.62em;color:var(--champagne);margin-left:.4em}.fiches .ou{max-width:52rem;margin-top:.5rem}
+.js .fiches article{display:none;margin-top:0!important}.js .fiches article.vu{display:block}.fiches article+article{margin-top:3rem}
+.trois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem clamp(1.5rem,4vw,4rem);margin-top:1.5rem}.trois h3{font-size:1.4rem;color:var(--champagne);margin-bottom:.4rem}
+.jauge{width:100%;max-width:21rem;height:auto;margin-top:.8rem;display:block}
+.criteres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5vw}.criteres div{border-top:1px solid var(--trait);padding:1.4rem 0 1.8rem}.criteres dt{font:300 clamp(1.5rem,2vw,2rem)/1.2 Ysabeau,Optima,sans-serif}.criteres dd{margin:.4rem 0 0;max-width:34rem;color:var(--titane)}
+.marques thead th{border-top:0;color:var(--titane);font-size:1rem;padding-top:0}.marques th span{color:var(--titane);font-size:1rem}.droits .marques td:nth-child(2){width:70%}.proprio{margin-top:2rem;max-width:46rem}
+@media(max-width:900px){.intro,.trois,.criteres{grid-template-columns:minmax(0,1fr)}.vue{grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:1rem}.onglets{grid-column:1/-1}.vue figure svg{height:auto;min-height:0}.types text{font-size:22px}.jauge text{font-size:14px}.onglets b{font-size:1.4rem}}
+@media(max-width:640px){.marques thead{display:none}}
+.classes{width:100%;border-collapse:collapse}.classes th,.classes td{text-align:left;vertical-align:baseline;padding:1rem 2rem 1rem 0;border-top:1px solid var(--trait);width:39%}.classes tr>:first-child{width:22%}.classes thead th,.classes thead td{border-top:0}.classes thead th{font:300 clamp(1.7rem,2.3vw,2.3rem)/1.2 Ysabeau,Optima,sans-serif}.classes thead span{display:block;font:400 1rem/1.5 Atkinson,sans-serif;color:var(--titane)}.classes tbody th{font-weight:400;color:var(--titane)}
+.paliers{margin-top:3.5rem}.paliers h3{font-size:clamp(1.7rem,2.3vw,2.3rem);margin-bottom:1.5rem}.paliers dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem clamp(1.5rem,4vw,4rem)}.paliers dt{font-weight:600}.paliers dd{margin:.3rem 0 0;color:var(--titane)}
+@media(max-width:900px){.paliers dl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.classes thead{display:none}.classes tr{display:block;border-top:1px solid var(--trait);padding:1.1rem 0}.classes th,.classes td,.classes tr>:first-child{display:block;width:auto;border:0;padding:.2rem 0}.classes tbody th{font:300 1.6rem/1.2 Ysabeau,Optima,sans-serif;color:var(--encre)}.classes td[data-c]::before{content:attr(data-c);display:block;color:var(--titane);font-size:1rem}.classes td+td{margin-top:.5rem}}
+[data-type=resto] .resto,[data-type=tv] .tv,[data-type=tel] .tel,[data-type=lieu] .lieu,[data-type=regler] .regler,[data-type=montre] .montre,[data-type=nuit] .nuit{display:inline}[data-type=montre] .air,[data-type=montre] .droit{display:none}[data-type=regler] .air,[data-type=nuit] .air,[data-type=nuit] .direct,[data-type=nuit] .aide,[data-type=regler] .droit{display:none}.types .or{fill:var(--champagne)}.types .t{font:400 30px Ysabeau,sans-serif;fill:var(--champagne)}.types .scene svg text{font-size:16px}.types .scene svg .t{font-size:28px}.vue.deux{grid-template-columns:minmax(17rem,4fr) minmax(0,8fr);align-items:center}.vue .scene svg{height:auto;max-height:26rem;min-height:0}@media(max-width:900px){.vue.deux{grid-template-columns:minmax(0,1fr)}.types .scene svg text{font-size:25px}.types .scene svg .t{font-size:30px}}
+@media(min-width:901px) and (max-width:1500px){.tete{gap:.75rem 1.5rem}.tete ul{gap:.25rem 1.15rem;font-size:1rem}.marque{font-size:1.7rem}}
+sup{font-size:.7em;line-height:0}#gammes h2{font-variant-numeric:lining-nums}
+.trio th,.trio td{width:26.500%}.trio tr>:first-child{width:20.500%}.trio thead th{vertical-align:top}.trio thead svg{display:block;width:100%;max-width:16rem;height:auto;margin:.8rem 0 .5rem}.marches{margin-top:3.5rem}
+@media(max-width:640px){.trio thead{display:block}.trio thead tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;border:0;padding:0 0 1.5rem}.trio thead td{display:none}.trio thead th{width:auto;font-size:1.25rem;display:flex;flex-direction:column;justify-content:space-between}.trio thead th svg{margin:.5rem 0}.trio thead span{line-height:1.3}}
+.tete .coupe{width:1px;height:1.3rem;background:var(--champagne);opacity:.6}.tete .outil{color:var(--champagne)}.tete li a[aria-current]{text-decoration:underline}
+@media(max-width:900px){.tete .coupe{width:100%;height:1px;margin:.35rem 0;opacity:.35}}
+.classes{width:100%;border-collapse:collapse}.classes th,.classes td{text-align:left;vertical-align:baseline;padding:1rem 2rem 1rem 0;border-top:1px solid var(--trait);width:39%}.classes tr>:first-child{width:22%}.classes thead th,.classes thead td{border-top:0}.classes thead th{font:300 clamp(1.7rem,2.3vw,2.3rem)/1.2 Ysabeau,Optima,sans-serif}.classes thead span{display:block;font:400 1rem/1.5 Atkinson,sans-serif;color:var(--titane)}.classes tbody th{font-weight:400;color:var(--titane)}
+@media(max-width:640px){.classes thead{display:none}.classes tr{display:block;border-top:1px solid var(--trait);padding:1.1rem 0}.classes th,.classes td,.classes tr>:first-child{display:block;width:auto;border:0;padding:.2rem 0}.classes tbody th{font:300 1.6rem/1.2 Ysabeau,Optima,sans-serif;color:var(--encre)}.classes td[data-c]::before{content:attr(data-c);display:block;color:var(--titane);font-size:1rem}.classes td+td{margin-top:.5rem}}
+.st{font-size:clamp(1.7rem,2.3vw,2.3rem);margin:3.5rem 0 1.5rem}.tete-s+.st{margin-top:0}.temps{list-style:none;padding:0;border-top:1px solid var(--trait)}.temps li{display:grid;grid-template-columns:5rem 13rem minmax(0,1fr) 8rem;gap:1.5rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--trait)}.temps .niv{font:300 1.6rem/1.2 Ysabeau,Optima,sans-serif;font-variant-numeric:lining-nums}.temps .ex{color:var(--titane)}.temps .bar{height:.9rem;background:var(--porcelaine)}.temps i{display:block;height:100%;background:var(--laque)}.temps b{font-weight:600}
+.droits .classes td:nth-child(2){font:inherit}.droits .trio th,.droits .trio td{width:26.500%}.droits .trio tr>:first-child{width:20.500%}.droits .classes thead th,.droits .classes thead td{border-top:0;padding-top:0}
+.criteres dt{font-variant-numeric:lining-nums}.intro p a{color:var(--champagne)}
+@media(max-width:640px){.temps li{grid-template-columns:4.5rem 1fr auto;gap:.3rem 1rem}.temps .bar{grid-column:1/-1;grid-row:2}.trio tbody th,.trio tbody td,.trio tbody tr>:first-child{width:auto}.droits .trio thead{display:none}}
+/* phrase d'introduction sous le titre */
+.intro,.tete-s{grid-template-columns:minmax(0,1fr);gap:.9rem}.intro p{max-width:56rem}.tete-s p{max-width:48rem}
+@media(min-width:641px){.temps{max-width:56rem}.temps li{grid-template-columns:4.5rem 11rem minmax(0,1fr) 7rem}}
+/* les phrases utilisent la place disponible */
+.contact h2{max-width:none}dd,td,.choix span,.shore span,.trois p{text-wrap:pretty}.choix span{text-wrap:balance}
+.tete-s p,.intro p,.duree .intro p,.protec .tete-s p,#activites .tete-s p,.fiches .ou,.criteres dd,.mots dd,.promesses dd,.fondateur p{max-width:none}
+.source,.proprio,.contact p,#activites .proprio,#activites .source,#durete .source,footer details p{max-width:80rem}
+@media(min-width:901px) and (max-width:1345px){.tete{gap:.75rem 1rem}.tete ul{gap:.25rem .82rem;font-size:.97rem}.tete .coupe{margin:0 .1rem}}
+
+/* page Pédagogie */
+.voyage svg g{fill:none;stroke:#F8FAFA;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:opacity .25s}.voyage .gros{stroke-width:4}.voyage .loupe{stroke-width:1;stroke-dasharray:4 5}
+.types .voyage svg text{stroke:none;fill:#F8FAFA;font-size:18px}.voyage svg g.fait{stroke:var(--champagne);opacity:.75}.voyage svg g.ici{stroke:var(--champagne);stroke-width:3.4;opacity:1}.types .voyage svg .ici text{fill:var(--champagne);font-size:21px}.voyage .ici .gros{stroke-width:6}.voyage .ici .loupe{stroke-width:1.4}
+.fiches a{color:var(--champagne)}
+.sommaire{display:flex;flex-wrap:wrap;gap:.5rem 2rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid #6B3A4A}.sommaire a{padding:.4rem 0;color:var(--champagne)}
+.ondes{margin-top:0}.ondes svg{display:block;width:100%;max-width:25rem;height:auto;margin-bottom:1.25rem}.ondes text{font:400 18px Atkinson,sans-serif;fill:var(--titane)}.clair .trois h3{font-size:clamp(1.5rem,2vw,2rem);color:var(--encre)}.clair .trois p{color:var(--titane)}.sombre{margin-top:0}
+.criteres dd a,.plis a,.proprio a{color:var(--encre)}
+.duo th,.duo td{width:39%}.clair .duo td{color:var(--encre)}
+.plis{border-top:1px solid var(--trait)}.plis details{border-bottom:1px solid var(--trait)}.plis summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none;padding:1.05rem 0;font:300 clamp(1.5rem,2vw,2rem)/1.2 Ysabeau,Optima,sans-serif}.plis summary::-webkit-details-marker{display:none}
+.plis summary::after{content:"";flex:none;width:.8rem;height:.8rem;margin-right:.3rem;border:solid #A98F66;border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg);transition:transform .2s}.plis [open]>summary::after{transform:translateY(25%) rotate(225deg)}
+.plis p{max-width:80rem;margin-bottom:.8rem}.plis details p:last-child{margin-bottom:1.6rem}.plis b{font-weight:700}
+.lire{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(2rem,5vw,5rem);align-items:center}.audio{width:100%;height:auto;display:block}.types .audio text{font-size:17px}.lire h3{font-size:clamp(1.6rem,2.1vw,2.1rem);color:var(--champagne);margin-bottom:.75rem}.lire dl>div{border-top:1px solid #6B3A4A;padding:.8rem 0}.lire dt{font-weight:600}.lire dd{margin:.1rem 0 0;color:#DCCDD1}
+@media(min-width:641px){.dbs li{grid-template-columns:5.5rem 14rem minmax(0,1fr)}}
+.chap{display:flex;flex-wrap:wrap;gap:.35rem 1.9rem;margin-bottom:1.75rem;padding-bottom:.9rem;border-bottom:1px solid #6B3A4A}.chap a{padding:.45rem 0;text-decoration:none;color:#DCCDD1}.chap a:hover{text-decoration:underline}.chap a[aria-current]{color:var(--champagne);box-shadow:0 2px 0 var(--champagne)}
+.suite{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.2rem 2rem;padding:1.6rem var(--marge);background:var(--champagne);color:var(--encre);text-decoration:none}.suite b{font:300 clamp(1.7rem,2.4vw,2.4rem)/1.2 Ysabeau,Optima,sans-serif}.suite:hover b{text-decoration:underline;text-decoration-thickness:1px}
+.ouverture .lire{margin-top:1.75rem}.ouverture .note{max-width:none}.dessin{width:100%;height:auto;max-width:34rem}.dessin text{font:400 18px Atkinson,sans-serif;fill:var(--titane)}.clair .lire .criteres{grid-template-columns:minmax(0,1fr)}.clair .lire .criteres div{border-color:var(--trait);padding:1rem 0 1.1rem}.clair .lire dd{color:var(--titane)}.clair .lire dt{font-weight:300}
+.trois+.criteres,.source+.criteres{margin-top:3rem}.etapes span{text-wrap:balance}.clairlien{margin-top:2rem}.proprio.clairlien a{color:var(--champagne)}.proprio b{font-weight:700}
+.fib .bar{background:var(--porcelaine)}.fiches article.vu{display:block}
+@media(min-width:641px){.fib{max-width:none}.fib li{grid-template-columns:12rem 13rem minmax(0,1fr) 8rem}}
+@media(max-width:640px){.chap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 1rem;margin-bottom:1.4rem;padding-bottom:.6rem;font-size:1rem;line-height:1.25}.chap a{display:flex;align-items:center;padding:.35rem 0;min-height:2.75rem}.chap a[aria-current]{box-shadow:none;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:2px}.fib li{grid-template-columns:minmax(0,1fr) auto!important}.fib .ex{grid-row:3;grid-column:1/-1}.dessin text{font-size:24px}.fib .niv{font-size:1.4rem}}
+@media(max-width:900px){.lire{grid-template-columns:minmax(0,1fr)}.types .audio text{font-size:20px}}
+/* téléphone uniquement */
+.menu{display:none}
+@media(max-width:640px){
+.avis{font-size:.9375rem;line-height:1.4;padding-top:.55rem;padding-bottom:.55rem}
+.tete{padding-top:.75rem;padding-bottom:.75rem;gap:0 1rem}.marque{font-size:1.75rem}
+.menu{display:flex;align-items:center;gap:.7rem;min-height:3rem;padding:0;font:inherit;font-size:1.0625rem;color:var(--champagne);background:none;border:0;cursor:pointer}
+.menu i{position:relative;width:1.5rem;height:.55rem}.menu i::before,.menu i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform .2s}.menu i::before{top:0}.menu i::after{bottom:0}
+.menu[aria-expanded=true] i::before{transform:translateY(3.65px) rotate(45deg)}.menu[aria-expanded=true] i::after{transform:translateY(-3.65px) rotate(-45deg)}
+.tete nav{flex-basis:100%}.menu[aria-expanded=false]+nav{display:none}
+.tete ul{display:block;padding:.75rem 0 1rem}.tete li a{display:block;padding:.7rem 0;font:300 1.5rem/1.25 Ysabeau,Optima,sans-serif;border-top:1px solid #6B3A4A}.tete .coupe{height:1.5rem;margin:0;background:none}
+.ouverture{padding-top:1.25rem;padding-bottom:3rem}
+.voix{font-size:17.5vw;line-height:1;margin-bottom:1.6rem}
+h1{font-size:1.55rem;line-height:1.25}.intro h1{font-size:2.1rem}h2{font-size:2.25rem}
+.terme{margin-top:.75rem}.reglage{margin-top:1.4rem}.reglage .effet{min-height:4.8em}
+.banc{gap:1rem}.legende{padding-left:0;padding-top:1rem;border-top:1px solid #6B3A4A}
+section.clair,section.bande{padding-top:3.5rem;padding-bottom:3.5rem}.tete-s{margin-bottom:2.25rem}
+/* parcours : un fil et ses étapes */
+.etapes{border:0}.etapes li{position:relative;gap:.15rem;padding:0 0 2rem 1.9rem;border:0}.etapes li:last-child{padding-bottom:0}
+.etapes li::before{content:"";position:absolute;left:.4rem;top:1.1rem;bottom:-.6rem;width:1px;background:#B79C6E}.etapes li:last-child::before{display:none}
+.etapes li::after{content:"";position:absolute;left:0;top:.5rem;width:.85rem;height:.85rem;border-radius:50%;background:var(--champagne);border:1px solid #B79C6E}
+.etapes h3{font-size:1.7rem}.etapes p{margin-top:.2rem}
+.cochlee{gap:.5rem}.cochlee svg{width:88%;margin:-1.5rem auto -1rem}.cochlee h2{margin-bottom:1rem}.touches button{grid-template-columns:5.5rem 1fr;padding-left:.75rem}
+.outils{margin-top:2.75rem;padding-top:2.25rem;gap:1.75rem}
+.mots{gap:2rem}
+.promesses dl>div{border-top:1px solid var(--trait);padding:1.2rem 0 1.4rem}.promesses dl>div:last-child{padding-bottom:0}.promesses dt{font-size:1.6rem}.promesses dd{margin-top:.35rem}
+/* tableaux */
+.droits table:not([class]) tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;align-items:baseline}.droits table:not([class]) td:nth-child(2){font-size:1.5rem;text-align:right}.droits table:not([class]) td:nth-child(3){grid-column:1/-1;color:var(--titane)}
+.droits .marques th{display:flex;justify-content:space-between;align-items:baseline}.marques th br{display:none}.droits .marques td:nth-child(2){font-size:1.6rem}
+.classes td[data-c]{display:grid;grid-template-columns:6rem minmax(0,1fr);gap:.9rem;padding:.55rem 0}.classes td[data-c]::before{line-height:1.35;padding-top:.15rem}.classes td+td{margin-top:0}.classes tbody th{padding-bottom:.4rem}
+.trio thead th{display:grid;grid-template-rows:2.4em auto auto;align-content:start;align-items:end}.trio thead th svg{margin:.6rem 0}.trio thead th span{align-self:start}
+.marches{margin-top:2rem}
+.choix tbody th,.choix tbody tr:first-child th{font:300 1.7rem/1.2 Ysabeau,Optima,sans-serif;color:var(--encre)}.choix tr{padding:1.2rem 0 1.1rem}
+.choix td{grid-template-columns:6.25rem minmax(0,1fr);gap:.9rem}.choix td::before{font-weight:400;color:var(--titane)}
+.choix tr:not(:first-child) td:nth-child(3)::before{content:"Générique"}.choix tr:not(:first-child) td:nth-child(4)::before{content:"Sur mesure"}
+.shore ul{grid-template-columns:minmax(0,1fr);gap:0}.shore li{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:0 .9rem;align-items:baseline;border-top:1px solid var(--trait);padding:1.1rem 0}.shore b{font-size:1.4rem}.shore strong{margin:0}.shore span{grid-column:2}
+/* choix d'une forme ou d'une situation : deux par ligne */
+.vue{margin-top:1.5rem;gap:1.5rem 1rem}.onglets{grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#6B3A4A;border:1px solid #6B3A4A}
+.onglets button{flex-direction:column;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:.1rem;border:0;background:var(--laque);padding:.65rem .75rem}.onglets button:last-child:nth-child(odd){grid-column:1/-1}.onglets b{font-size:1.25rem}.onglets span{line-height:1.3}
+.fiches{margin-top:1.5rem}
+.choix tbody tr:first-child td+td{border-top:1px solid var(--trait)}
+/* titres alignés à gauche comme sur les autres pages */
+.duree .intro,.protec .tete-s,#activites .tete-s,.duree .st,.duree .source,#activites .proprio,#activites .source,#durete .source,.contact{text-align:left}
+.duree .intro p,.protec .tete-s p,#activites .tete-s p,.duree .source,#activites .proprio{text-wrap:pretty}
+.essentiel{padding-top:3rem;padding-bottom:3rem}
+.fondateur img{max-width:none;aspect-ratio:1}
+.contact .lien{display:block;text-align:center}
+footer{padding-top:1.5rem;padding-bottom:2rem}
+}
+@media(max-width:640px){.types .voyage svg text{display:none}.types .voyage svg .ici text{display:block;font-size:38px}.voyage svg g{stroke-width:3.2}.voyage svg g.ici{stroke-width:5}.voyage .ici .gros{stroke-width:8}.dbs li{grid-template-columns:5rem minmax(0,1fr)!important}.sommaire{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;margin-top:2rem}.sommaire a{padding:.6rem 0}.types .audio text{font-size:24px}.duo thead{display:none}.duo th,.duo td,.duo tr>:first-child{width:auto}.classes td[data-c]{grid-template-columns:6.5rem minmax(0,1fr)}}
+@media(max-width:640px){.types .muet svg .ici text,.types .muet svg text{display:none}}
+@media(prefers-reduced-motion:reduce){.voyage svg g,.plis summary::after{transition:none}}
+</style>
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+<div class="laque">
+  <p class="avis">Audiolia est un centre en projet. Il ouvrira une fois le diplôme d’État de son fondateur obtenu ; aucun rendez-vous n’est proposé pour l’instant.</p>
+  <header class="tete">
+    <a class="marque" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="menu" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><i aria-hidden="true"></i>Menu</button>
+    <nav id="menu" aria-label="Navigation principale" onclick="if(event.target.closest('a'))this.previousElementSibling.setAttribute('aria-expanded','false')"><ul>
+      <li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a href="index.html#contact">Contact</a></li><li class="coupe" aria-hidden="true"></li><li><a class="outil" aria-current="page" href="pedagogie.html">Pédagogie</a></li><li><a class="outil" href="aides-auditives.html">Aides auditives</a></li><li><a class="outil" href="accessoires.html">Accessoires</a></li><li><a class="outil" href="protections.html">Protections auditives</a></li>
+    </ul></nav>
+  </header>
+  <main id="contenu">
+<div class="ouverture types" id="types"><nav class="chap" aria-label="Chapitres de Pédagogie"><a href="pedagogie.html">L’essentiel</a><a href="pedagogie-son.html">Le son</a><a href="pedagogie-cochlee.html">La cochlée</a><a href="pedagogie-cerveau.html" aria-current="page">Le cerveau</a><a href="pedagogie-surdites.html">Les surdités</a><a href="pedagogie-examens.html">Examens et appareils</a></nav><div class="intro"><h1>Du nerf au cerveau</h1><p>Le message ne file pas tout droit. Il s’arrête à plusieurs relais, et chacun y ajoute quelque chose.</p></div><div class="vue deux"><div class="onglets" role="tablist" aria-label="Relais de l’audition" aria-orientation="vertical"><button type="button" role="tab" id="o-noyaux" aria-controls="p-noyaux" aria-selected="true" data-k="noyaux"><b>1. Les noyaux cochléaires</b><span>ils décodent</span></button><button type="button" role="tab" id="o-olive" aria-controls="p-olive" aria-selected="false" data-k="olive"><b>2. L’olive supérieure</b><span>elle compare</span></button><button type="button" role="tab" id="o-colliculus" aria-controls="p-colliculus" aria-selected="false" data-k="colliculus"><b>3. Le colliculus inférieur</b><span>il rassemble</span></button><button type="button" role="tab" id="o-thalamus" aria-controls="p-thalamus" aria-selected="false" data-k="thalamus"><b>4. Le thalamus</b><span>il aiguille</span></button><button type="button" role="tab" id="o-cortex" aria-controls="p-cortex" aria-selected="false" data-k="cortex"><b>5. Le cortex auditif</b><span>il reconnaît</span></button></div><figure class="scene voyage muet"><svg viewBox="0 0 800 430" role="img" aria-label="Les relais de l’audition, des deux oreilles jusqu’au cortex. Dès le deuxième relais, les messages se croisent"><path d="M400 8C290 0 160 30 150 100 144 160 230 172 290 164 318 170 326 200 330 240L336 400H464L470 240C474 200 482 170 510 164 570 172 656 160 650 100 640 30 510 0 400 8Z" fill="#4A1A2A"/><path d="M400 20V400" stroke="#6B3A4A" stroke-dasharray="4 8"/><path d="M196 398a16 16 0 1 0 16-16 9 9 0 1 0 5 15M604 398a16 16 0 1 1-16-16 9 9 0 1 1-5 15" fill="none" stroke="#F8FAFA" stroke-width="2" opacity=".7"/><text x="180" y="404" text-anchor="end">oreille gauche</text><text x="622" y="404">oreille droite</text><g data-e="1"><path d="M228 390C280 384 320 372 346 354M572 390C520 384 480 372 454 354"/><circle cx="358" cy="346" r="13"/><circle cx="442" cy="346" r="13"/><text x="500" y="340">noyaux cochléaires</text></g><g data-e="2"><path d="M358 333V290M442 333V290M366 336L434 286M434 336L366 286"/><circle cx="358" cy="276" r="13"/><circle cx="442" cy="276" r="13"/><text x="500" y="282">olive supérieure</text></g><g data-e="3"><path d="M358 263V218M442 263V218M372 204H428"/><circle cx="358" cy="204" r="13"/><circle cx="442" cy="204" r="13"/><text x="500" y="210">colliculus inférieur</text></g><g data-e="4"><path d="M356 191L348 154M444 191L452 154"/><circle cx="344" cy="140" r="13"/><circle cx="456" cy="140" r="13"/><text x="300" y="196" text-anchor="end">thalamus</text></g><g data-e="5"><path d="M334 130C300 112 270 100 248 92M466 130C500 112 530 100 552 92M188 92C196 58 242 50 250 82 246 116 200 124 188 92ZM612 92C604 58 558 50 550 82 554 116 600 124 612 92Z"/><text x="400" y="50" text-anchor="middle">cortex auditif</text></g></svg></figure></div><div class="fiches">
+<article id="p-noyaux" role="tabpanel" aria-labelledby="o-noyaux"><h2>Les noyaux cochléaires</h2><p class="ou">Le premier relais, juste à l’entrée du cerveau.</p><div class="trois "><div><h3>Leur rôle</h3><p>Ils relisent le message du nerf : quelle note, quelle force, combien de temps.</p></div><div><h3>Le détail</h3><p>Certains neurones ne réagissent qu’au début d’un son, d’autres pendant toute sa durée, d’autres encore à son début et à sa fin.</p></div><div><h3>En clair</h3><p>Ils ouvrent le courrier et le trient avant de le faire suivre.</p></div></div></article>
+<article id="p-olive" role="tabpanel" aria-labelledby="o-olive"><h2>L’olive supérieure</h2><p class="ou">Le premier endroit où les deux oreilles se rencontrent.</p><div class="trois "><div><h3>Son rôle</h3><p>Elle compare la droite et la gauche pour savoir d’où vient le son.</p></div><div><h3>Le détail</h3><p>Elle commande aussi un réflexe : au-dessus de 80 dB, un petit muscle freine les osselets. Et elle envoie des ordres à la cochlée elle-même.</p></div><div><h3>En clair</h3><p>C’est le radar et le garde du corps de l’oreille.</p></div></div></article>
+<article id="p-colliculus" role="tabpanel" aria-labelledby="o-colliculus"><h2>Le colliculus inférieur</h2><p class="ou">Le carrefour où arrivent presque tous les messages.</p><div class="trois "><div><h3>Son rôle</h3><p>Il réunit les informations des relais précédents et précise la position du son, à droite, à gauche, en haut ou en bas.</p></div><div><h3>Le détail</h3><p>Sur le chemin, le lemnisque latéral mesure la durée des sons, très utile pour la parole : « pas » et « bas » se jouent à quelques centièmes de seconde.</p></div><div><h3>En clair</h3><p>C’est la salle de montage : tous les morceaux sont assemblés.</p></div></div></article>
+<article id="p-thalamus" role="tabpanel" aria-labelledby="o-thalamus"><h2>Le thalamus</h2><p class="ou">La dernière porte avant le cortex.</p><div class="trois "><div><h3>Son rôle</h3><p>Il filtre et oriente le message. La plupart de ses neurones écoutent les deux oreilles à la fois.</p></div><div><h3>Le détail</h3><p>Une partie mélange l’audition avec les autres sens, comme la vue et le toucher.</p></div><div><h3>En clair</h3><p>C’est l’aiguilleur : il décide de ce qui mérite de monter.</p></div></div></article>
+<article id="p-cortex" role="tabpanel" aria-labelledby="o-cortex"><h2>Le cortex auditif</h2><p class="ou">Là où un son devient un mot, une voix ou une chanson.</p><div class="trois "><div><h3>Son rôle</h3><p>Une première zone garde la carte des notes. Autour, d’autres zones analysent la parole, la musique et la mémoire des sons.</p></div><div><h3>Le détail</h3><p>Il travaille avec l’aire de Wernicke, qui comprend les mots, et l’aire de Broca, qui aide à les prononcer. Chez la plupart des gens, le langage est surtout à gauche.</p></div><div><h3>En clair</h3><p>C’est lui qui dit : « Tiens, c’est la voix de ma sœur. »</p></div></div></article></div></div>
+</div>
+<section class="clair" id="routes">
+  <div class="tete-s"><h2>Deux routes pour un même son</h2><p>Le même message emprunte deux chemins en même temps.</p></div>
+  <dl class="criteres"><div><dt>La route rapide</dt><dd>Peu de relais, de gros câbles. Elle va droit au cortex auditif et dit ce que l’on entend.</dd></div><div><dt>La route de l’attention</dt><dd>Plus lente, elle est partagée avec les autres sens. Elle décide de ce qui est important à cet instant et vous réveille s’il le faut.</dd></div><div><dt>Lire en musique</dt><dd>Vous lisez, un disque tourne. Selon le passage, c’est le livre ou la musique qui passe devant. C’est la deuxième route qui choisit.</dd></div><div><dt>Pendant le sommeil</dt><dd>La route rapide continue de travailler. Mais tant que l’autre ne vous réveille pas, vous n’en savez rien.</dd></div></dl>
+</section>
+<section class="clair droits" id="grandir">
+  <div class="tete-s"><h2>Un cerveau qui apprend à entendre</h2><p>L’oreille est prête avant la naissance. Le cerveau, lui, met des années.</p></div>
+  <ol class="etapes"><li><h3>Vers 5 mois de grossesse</h3><span>La cochlée se met en marche</span><p>Le bébé commence à percevoir des sons, surtout graves, à travers le ventre de sa mère.</p></li><li><h3>Vers 7 mois de grossesse</h3><span>La cochlée est mûre</span><p>Elle ressemble déjà à celle d’un adulte. Elle est aussi plus fragile, face au bruit et à certains médicaments.</p></li><li><h3>Les premières années</h3><span>Le cerveau se câble</span><p>Il a besoin de sons pour se construire. Sans eux, il reste en partie immature.</p></li><li><h3>Entre 4 et 8 ans</h3><span>L’essentiel est en place</span><p>Les voies de l’audition ont presque fini de mûrir. Apprendre reste possible ensuite, mais demande plus d’efforts.</p></li></ol><p class="proprio">Voilà pourquoi il faut agir tôt chez l’enfant : appareiller sans attendre une surdité, et prendre au sérieux les otites qui durent. Voilà aussi pourquoi une langue ou un instrument s’apprend plus facilement petit.</p>
+</section>
+<section class="clair" id="adapter">
+  <div class="tete-s"><h2>Et à l’âge adulte ?</h2><p>Le cerveau reste souple toute la vie. Moins vite, mais il apprend encore.</p></div>
+  <div class="trois sombre"><div><h3>Après une surdité</h3><p>Un adulte devenu sourd récemment peut réapprendre à comprendre avec un implant, alors que le son est très différent de celui d’avant.</p></div><div><h3>Avec la presbyacousie</h3><p>Quand les aigus n’arrivent plus, les neurones qui s’en occupaient se tournent vers les sons plus graves. Cela aide un temps, et cela cache parfois l’ampleur de la perte.</p></div><div><h3>Avec une aide auditive</h3><p>Les sons rendus semblent étranges au début : le frigo, les pas, sa propre voix. Le cerveau doit les reclasser. C’est normal, et cela s’arrange en la portant.</p></div></div>
+</section>
+<a class="suite" href="pedagogie-surdites.html"><span>Chapitre suivant</span><b>Les surdités</b></a>
+<section class="laque bande contact"><h2>Une question sur votre audition ?</h2><p>Aucune question n’est trop simple. Mieux vaut expliquer deux fois que laisser un doute.</p><a class="lien" href="index.html#contact">Contactez-nous</a></section>
+</main>
+<footer class="laque">
+  <details><summary>Sources de cette page</summary>
+    <p>Informations vérifiées en décembre 2026. Les textes et les dessins de cette page sont originaux, et les dessins sont simplifiés. Source principale : <a href="https://www.cochlea.eu/">cochlea.eu</a> ; <a href="https://www.sante.fr/troubles-de-laudition-surdites-preserver-et-restaurer-notre-ouie">Inserm, sur Santé.fr</a>.</p>
+  </details>
+  <details><summary>Mentions légales et données personnelles</summary>
+    <p>Éditeur et responsable de la publication : Loïc Polya-Somogyi, à titre personnel, contact.audiolia@gmail.com. Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+    <p>Ce site ne dépose aucun cookie. Les visites sont comptées avec <a href="https://www.goatcounter.com/help/privacy">GoatCounter</a>, sans enregistrer votre adresse IP : page consultée, site de provenance, pays, navigateur et taille d’écran. Ces données servent uniquement à améliorer le site. Comme tout hébergeur, GitHub peut enregistrer l’adresse IP des visiteurs pour la sécurité du service.</p>
+    <p>Ce site a été créé avec l’aide d’une intelligence artificielle. Son contenu reste sous la responsabilité de Loïc Polya-Somogyi.</p>
+    <p>Les informations présentées ne remplacent pas l’avis d’un professionnel de santé.</p>
+  </details>
+</footer>
+<script>
+(()=>{const z=document.getElementById("types"),b=[...z.querySelectorAll("[role=tab]")],e=[...z.querySelectorAll("[data-e]")];document.documentElement.classList.add("js");
+const va=(n,f)=>{b.forEach((o,i)=>{const s=i===n;o.setAttribute("aria-selected",s);o.tabIndex=s?0:-1;if(s&&f)o.focus();document.getElementById("p-"+o.dataset.k).classList.toggle("vu",s)});e.forEach(g=>{const k=g.dataset.e-1;g.classList.toggle("fait",k<n);g.classList.toggle("ici",k===n)})};
+b.forEach((o,i)=>{o.onclick=()=>va(i);o.onkeydown=v=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[v.key];if(d){v.preventDefault();va((i+d+b.length)%b.length,1)}}});va(0)})();
+</script>
+<script data-goatcounter="https://audiolia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
