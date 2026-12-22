@@ -295,6 +295,9 @@ table thead th{text-wrap:balance;font:400 clamp(1.4rem,1.7vw,1.8rem)/1.2 Ysabeau
 /* colonne de gauche des tableaux : homogène */
 .classes tbody th,.droits .marques tbody th,.choix tbody th,.choix tbody tr:first-child th{font-family:Ysabeau,Optima,sans-serif!important;font-weight:300!important;font-size:clamp(1.3rem,1.6vw,1.6rem)!important;line-height:1.2!important;font-variant-numeric:lining-nums}
 @media(max-width:640px){.classes tbody th,.droits .marques tbody th,.choix tbody th,.choix tbody tr:first-child th{font-size:1.5rem!important}}
+section#urgence{background:var(--champagne);color:var(--encre);text-align:center;padding-top:clamp(2.2rem,3.4vw,3.3rem);padding-bottom:clamp(2.2rem,3.4vw,3.3rem)}
+#urgence p{max-width:88rem;margin:1.1rem auto 0;line-height:1.6;text-wrap:balance}
+@media(min-width:901px){.promesses{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}.promesses dt{font-size:clamp(1.6rem,2vw,2rem)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://audiolia.fr/#site", "url": "https://audiolia.fr/", "name": "Audiolia", "inLanguage": "fr", "description": "Audiolia prépare un centre d’audition indépendant et explique l’audition, les aides auditives et les protections auditives.", "publisher": {"@id": "https://audiolia.fr/#loic"}}, {"@type": "Person", "@id": "https://audiolia.fr/#loic", "name": "Loïc Polya-Somogyi", "description": "Ancien ingénieur aéronautique, il prépare le diplôme d’État d’audioprothésiste à l’Université de Montpellier.", "image": "https://audiolia.fr/fondateur.jpg"}]}</script>
 </head>
@@ -400,12 +403,15 @@ table thead th{text-wrap:balance;font:400 clamp(1.4rem,1.7vw,1.8rem)/1.2 Ysabeau
   </div>
 </section>
 
+<section class="clair" id="urgence">
+  <h2>Une baisse d’audition brutale ?</h2>
+  <p>Consultez en urgence un médecin.</p>
+</section>
 <section class="laque bande contact" id="contact">
   <h2>Parlons du centre que vous aimeriez trouver</h2>
   <p>Vous êtes concerné par une perte auditive, médecin, orthophoniste ou audioprothésiste ?<br>Votre avis peut encore changer le projet.</p>
   <a class="lien" href="mailto:contact.audiolia@gmail.com?subject=Audiolia">Contactez-nous</a>
 </section>
-<section class="alerte clair" aria-label="Urgence"><p>Une baisse d’audition brutale ? <strong>Consultez en urgence un médecin.</strong></p></section>
 </main>
 <footer class="laque">
   <details><summary>Sources de cette page</summary>
