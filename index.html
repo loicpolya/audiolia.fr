@@ -303,6 +303,13 @@ section#urgence{background:var(--champagne);color:var(--encre);text-align:center
 @media(min-width:901px){.mots dt,.mots dd{text-align:center}.mots dd{margin-left:auto;margin-right:auto}.mots.js dt button{align-items:center}.mots.js dt .plus{margin-left:auto;margin-right:auto}}
 .fondateur p:not(.signature){text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .droits tbody th span{display:block;font:400 1rem/1.4 Atkinson,sans-serif!important;color:var(--titane)}
+/* droits : fenêtre moyenne, valeur sous l'intitulé */
+@media(min-width:641px) and (max-width:1365px){#droits table:not([class]) tbody{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:3rem}
+#droits table:not([class]) tr{display:grid!important;grid-column:1/-1;grid-template-columns:subgrid;grid-template-rows:auto 1fr;border-top:1px solid var(--trait);padding:1.3rem 0}
+#droits table:not([class]) th,#droits table:not([class]) td{display:block;border:0!important;width:auto!important;padding:0!important}
+#droits table:not([class]) th{grid-column:1;grid-row:1;text-align:right}
+#droits table:not([class]) td:nth-child(2){grid-column:1;grid-row:2;text-align:right;white-space:nowrap;margin-top:.45rem;align-self:start;font-size:clamp(1.3rem,1.6vw,1.6rem)}
+#droits table:not([class]) td:nth-child(3){grid-column:2;grid-row:1/span 2;align-self:start;margin-top:.3rem;color:inherit}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://audiolia.fr/#site", "url": "https://audiolia.fr/", "name": "Audiolia", "inLanguage": "fr", "description": "Audiolia prépare un centre d’audition indépendant et explique l’audition, les aides auditives et les protections auditives.", "publisher": {"@id": "https://audiolia.fr/#loic"}}, {"@type": "Person", "@id": "https://audiolia.fr/#loic", "name": "Loïc Polya-Somogyi", "description": "Ancien ingénieur aéronautique, il prépare le diplôme d’État d’audioprothésiste à l’Université de Montpellier.", "image": "https://audiolia.fr/fondateur.jpg"}]}</script>
 </head>
