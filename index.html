@@ -300,6 +300,7 @@ section#urgence{background:var(--champagne);color:var(--encre);text-align:center
 @media(min-width:901px){.promesses{grid-template-columns:minmax(0,3fr) minmax(0,7fr)}.promesses dt{font-size:clamp(1.6rem,2vw,2rem)}}
 /* mots et éthique : échelle réduite */
 @media(min-width:901px){.mots dt{font-size:clamp(1.45rem,1.75vw,1.7rem)}.promesses dt{font-size:clamp(1.5rem,1.75vw,1.75rem)}.promesses dd{font-size:1.35rem}}
+@media(min-width:901px){.mots dt{text-align:center}.mots.js dt button{align-items:center}.mots.js dt .plus{margin-left:auto;margin-right:auto}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://audiolia.fr/#site", "url": "https://audiolia.fr/", "name": "Audiolia", "inLanguage": "fr", "description": "Audiolia prépare un centre d’audition indépendant et explique l’audition, les aides auditives et les protections auditives.", "publisher": {"@id": "https://audiolia.fr/#loic"}}, {"@type": "Person", "@id": "https://audiolia.fr/#loic", "name": "Loïc Polya-Somogyi", "description": "Ancien ingénieur aéronautique, il prépare le diplôme d’État d’audioprothésiste à l’Université de Montpellier.", "image": "https://audiolia.fr/fondateur.jpg"}]}</script>
 </head>
@@ -472,6 +473,5 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const but=55;let t0;R
 (()=>{const n=document.getElementById("menu");if(!n)return;const bs=[...n.querySelectorAll(".grp>button")];const fermer=x=>bs.forEach(b=>{if(b!==x)b.setAttribute("aria-expanded","false")});bs.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const o=b.getAttribute("aria-expanded")!=="true";fermer(b);b.setAttribute("aria-expanded",o)}));document.addEventListener("click",e=>{if(!n.contains(e.target))fermer()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=bs.find(b=>b.getAttribute("aria-expanded")==="true");fermer();if(o)o.focus()}})})();
 </script>
 <script data-goatcounter="https://audiolia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script>(()=>{const c=()=>document.querySelectorAll(".mots.js dt button").forEach(b=>{const p=b.querySelector(".plus");if(!p)return;let g=0,d=Infinity;const t=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=t.nextNode()){if(p.contains(n)||!n.textContent.trim())continue;const r=document.createRange();r.selectNodeContents(n);for(const x of r.getClientRects()){if(x.width>0){d=Math.min(d,x.left);g=Math.max(g,x.right)}}}const w=g-d,o=b.getBoundingClientRect().left;p.style.marginLeft=w>0?Math.max(0,d-o+(w-p.offsetWidth)/2)+"px":""});addEventListener("load",c);addEventListener("resize",c);document.fonts&&document.fonts.ready.then(c);c()})();</script>
 </body>
 </html>
