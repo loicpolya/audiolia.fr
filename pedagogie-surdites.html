@@ -251,6 +251,39 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
 @media(min-width:901px){.tete ul{font-size:17px;column-gap:30px}}@media(min-width:901px) and (max-width:1680px){.tete ul{font-size:16px;column-gap:18.4px}}
 /* logo plus grand */
 .marque{gap:.8rem}@media(min-width:901px){.marque{font-size:2.4rem}.marque svg{width:2.8rem;height:2.8rem}}@media(max-width:900px){.marque{font-size:2rem}.marque svg{width:2.4rem;height:2.4rem}}
+/* menu à sous-menus */
+.tete nav .n1{display:flex;flex-wrap:nowrap;align-items:center;gap:0 2rem;list-style:none;margin:0;padding:0}
+.tete nav .n1>li{position:relative}
+.tete nav .grp>button{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem 0;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.tete nav .grp>button::after{content:"+";color:#DCC7A3;font-weight:300;line-height:1;transition:transform .3s ease}
+.tete nav .grp>button[aria-expanded=true]::after{transform:rotate(45deg)}
+.tete nav .grp>button:hover,.tete nav .grp.ici>button{text-decoration:underline;text-underline-offset:.3em}
+.tete nav .grp>button:focus-visible,.tete nav .n2 a:focus-visible,.tete nav .rdv:focus-visible{outline:2px solid #DCC7A3;outline-offset:4px}
+.tete nav .n2{list-style:none;margin:0;padding:0}
+.tete nav .n2 a{display:block;text-decoration:none}
+.tete nav .n2 a[aria-current]{color:#DCC7A3}
+.tete nav .rdv{display:inline-block;padding:.45rem 1.25rem;border:1px solid #DCC7A3;border-radius:99px;color:#DCC7A3;text-decoration:none;transition:background .2s,color .2s}
+.tete nav .rdv:hover{background:#DCC7A3;color:var(--laque);text-decoration:none}
+@media(min-width:641px){
+.tete nav .n2{display:none;position:absolute;top:100%;left:-1.25rem;z-index:50;min-width:15.5rem;padding:.7rem 1.25rem .9rem;background:var(--laque);border-top:1px solid #DCC7A3;box-shadow:0 1.2rem 2.4rem rgba(20,5,10,.35)}
+.tete nav .grp:hover>.n2,.tete nav .grp>button[aria-expanded=true]+.n2,.tete nav .grp:has(.n2 a:focus-visible)>.n2{display:block}
+.tete nav .grp:hover>button::after{transform:rotate(45deg)}
+.tete nav .n2 a{padding:.5rem 0;white-space:nowrap}
+.tete nav .n2 a:hover{color:#DCC7A3;text-decoration:none}
+}
+@media(max-width:640px){
+.tete nav .n1{display:block;padding:.75rem 0 1rem}
+.tete nav .grp>button{display:flex;justify-content:space-between;width:100%;padding:.7rem 0;font:300 1.5rem/1.25 Ysabeau,Optima,sans-serif;border-top:1px solid #6B3A4A;text-align:left}
+.tete nav .grp>button:hover,.tete nav .grp.ici>button{text-decoration:none}
+.tete nav .grp>button[aria-expanded=false]+.n2{display:none}
+.tete nav .n2{padding:0 0 .8rem 1rem}
+.tete nav .n2 a{padding:.45rem 0;font-size:1.0625rem;border:0}
+.tete nav .n1>li:last-child{padding-top:1rem;border-top:1px solid #6B3A4A}
+.tete nav .rdv{display:block;text-align:center;padding:.8rem 1rem;font-size:1.0625rem}
+}
+/* fin menu */
+/* tableaux : colonne de gauche en or */
+.clair.clair table tbody th{color:#A8823C}
 @media(max-width:640px){.types .voyage svg text{display:none}.types .voyage svg .ici text{display:block;font-size:38px}.voyage svg g{stroke-width:3.2}.voyage svg g.ici{stroke-width:5}.voyage .ici .gros{stroke-width:8}.dbs li{grid-template-columns:5rem minmax(0,1fr)!important}.sommaire{display:grid;grid-template-columns:1fr 1fr;gap:.2rem 1rem;margin-top:2rem}.sommaire a{padding:.6rem 0}.types .audio text{font-size:24px}.duo thead{display:none}.duo th,.duo td,.duo tr>:first-child{width:auto}.classes td[data-c]{grid-template-columns:6.5rem minmax(0,1fr)}}
 @media(max-width:640px){.types .muet svg .ici text,.types .muet svg text{display:none}}
 @media(prefers-reduced-motion:reduce){.voyage svg g,.plis summary::after{transition:none}}
@@ -263,9 +296,7 @@ footer{padding-top:1.5rem;padding-bottom:2rem}
   <header class="tete">
     <a class="marque" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M58 32A26 26 0 1 0 32 57A20 20 0 0 0 51 37A17 17 0 1 0 34 49A12 12 0 0 0 44 37A10 10 0 1 0 34 42" fill="none" stroke="#DCC7A3" stroke-width="2.4" stroke-linecap="round"/></svg>Audiolia</a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="menu" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')"><i aria-hidden="true"></i>Menu</button>
-    <nav id="menu" aria-label="Navigation principale" onclick="if(event.target.closest('a'))this.previousElementSibling.setAttribute('aria-expanded','false')"><ul>
-      <li><a href="index.html">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Nos engagements</a></li><li><a href="index.html#droits">Vos droits</a></li><li><a href="index.html#contact">Contact</a></li><li class="coupe" aria-hidden="true"></li><li><a class="outil" href="aides-auditives.html">Aides auditives</a></li><li><a class="outil" href="accessoires.html">Accessoires</a></li><li><a class="outil" href="protections.html">Protections auditives</a></li><li class="coupe" aria-hidden="true"></li><li><a class="outil" aria-current="page" href="pedagogie.html">Pédagogie</a></li>
-    </ul></nav>
+    <nav id="menu" aria-label="Navigation principale" onclick="if(event.target.closest('a'))this.previousElementSibling.setAttribute('aria-expanded','false')"><ul class="n1"><li class="grp"><button type="button" aria-expanded="false" aria-controls="sm-audiolia">Audiolia</button><ul class="n2" id="sm-audiolia"><li><a href="index.html#parcours">Le parcours</a></li><li><a href="index.html#technique">La technique</a></li><li><a href="index.html#engagements">Notre éthique</a></li><li><a href="index.html#droits">Vos droits</a></li></ul></li><li class="grp"><button type="button" aria-expanded="false" aria-controls="sm-solutions">Solutions</button><ul class="n2" id="sm-solutions"><li><a href="aides-auditives.html">Aides auditives</a></li><li><a href="accessoires.html">Accessoires</a></li><li><a href="protections.html">Protections auditives</a></li></ul></li><li class="grp ici"><button type="button" aria-expanded="false" aria-controls="sm-comprendre">Comprendre l’audition</button><ul class="n2" id="sm-comprendre"><li><a href="pedagogie.html">L’essentiel</a></li><li><a href="pedagogie-son.html">Le son</a></li><li><a href="pedagogie-cochlee.html">La cochlée</a></li><li><a href="pedagogie-cerveau.html">Le cerveau</a></li><li><a href="pedagogie-surdites.html" aria-current="page">Les surdités</a></li><li><a href="pedagogie-examens.html">Examens et appareils</a></li></ul></li><li><a class="rdv" href="index.html#contact">Contact</a></li></ul></nav>
   </header>
   <main id="contenu">
 <div class="ouverture types" id="types"><nav class="chap" aria-label="Chapitres de Pédagogie"><a href="pedagogie.html">L’essentiel</a><a href="pedagogie-son.html">Le son</a><a href="pedagogie-cochlee.html">La cochlée</a><a href="pedagogie-cerveau.html">Le cerveau</a><a href="pedagogie-surdites.html" aria-current="page">Les surdités</a><a href="pedagogie-examens.html">Examens et appareils</a></nav><div class="intro"><h1>Quand l’oreille s’abîme</h1><p>Perdre de l’audition, ce n’est pas seulement entendre moins fort. C’est aussi entendre moins net. Déplacez le curseur pour le voir.</p></div><div class="lire demo"><div><svg class="audio" id="sel" viewBox="0 0 640 330" role="img" aria-label="Réponse de la cochlée à deux notes proches"><path d="M40 290H610" stroke="#6B3A4A"/><path id="zone" fill="#5A2236"/><path id="ligne" fill="none" stroke="#DCC7A3" stroke-width="3" stroke-linejoin="round"/><path d="M268 296v10M382 296v10" stroke="#DCC7A3" stroke-width="2.4"/><text x="268" y="324" text-anchor="middle">note 1</text><text x="382" y="324" text-anchor="middle">note 2</text><text x="40" y="24">réponse de la cochlée</text></svg></div>
@@ -314,6 +345,9 @@ const c=f(325)/m;$("etat").textContent=100-R.value+"\u00a0%";R.setAttribute("ari
 const t=c<.45?"Deux notes bien séparées.":c<.93?"Les deux notes commencent à se mélanger.":"Les deux notes se confondent.",
 s=A.checked?(h>.75?"Plus fort, et toujours net.":"Le son est redevenu assez fort, mais il reste flou : monter le volume ne suffit pas."):h>.75?"La réponse est forte et précise.":h>.35?"La réponse faiblit et s’étale.":"La réponse est faible et large : on entend mal, et on distingue mal.";
 const b=document.createElement("b");b.textContent=t;$("effet").replaceChildren(b,s)};R.oninput=A.onchange=maj;maj()})();
+</script>
+<script>
+(()=>{const n=document.getElementById("menu");if(!n)return;const bs=[...n.querySelectorAll(".grp>button")];const fermer=x=>bs.forEach(b=>{if(b!==x)b.setAttribute("aria-expanded","false")});bs.forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const o=b.getAttribute("aria-expanded")!=="true";fermer(b);b.setAttribute("aria-expanded",o)}));document.addEventListener("click",e=>{if(!n.contains(e.target))fermer()});document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=bs.find(b=>b.getAttribute("aria-expanded")==="true");fermer();if(o)o.focus()}})})();
 </script>
 <script data-goatcounter="https://audiolia.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
